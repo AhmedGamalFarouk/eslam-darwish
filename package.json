@@ -1,0 +1,25 @@
+{
+  "name": "eslam-anwar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/check.mjs",
+    "preview": "astro preview"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^6.0.0",
+    "@fontsource-variable/newsreader": "^6.0.1",
+    "@fontsource-variable/noto-sans-arabic": "^6.0.0",
+    "@fontsource/allison": "^6.0.1",
+    "@fontsource/amiri": "^6.0.0",
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
+  }
+}

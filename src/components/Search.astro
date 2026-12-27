@@ -1,0 +1,64 @@
+---
+interface Props { lang: 'ar' | 'en'; email: string; name: string; title: string }
+const { lang, name, email, title } = Astro.props;
+const ar = lang === 'ar';
+const base = import.meta.env.BASE_URL;
+const url = (path='') => Astro.site ? new URL(base + path, Astro.site).href : base + path;
+const page = url(ar ? 'ar/' : '');
+const headline = ar ? name+' | كاتب مصري وصاحب كتاب «'+title+'»' : name+' | Egyptian Author of '+title;
+const description = ar
+  ? 'اكتشف «أنا ونعيم الجهل»، الكتاب الأول للكاتب المصري إسلام أنور. اقرأ مقتطفًا من الغلاف الخلفي، وتعرّف على فكرة الكتاب وتواصل مع الكاتب.'
+  : 'Discover Egyptian author Eslam Anwar and his debut Arabic book, أنا ونعيم الجهل. Explore the cover, read an excerpt in Arabic or English, and contact the author.';
+const image = url('images/share-'+lang+'.jpg');
+const alt = ar ? 'إسلام أنور وغلاف كتابه الأول أنا ونعيم الجهل' : 'Eslam Anwar and the cover of his debut Arabic book';
+const authorID = url('#author');
+const bookID = url('#book');
+const websiteID = url('#website');
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type':'WebSite','@id':websiteID, name:'Eslam Anwar', alternateName:'إسلام أنور',
+      url:url(), inLanguage:['en','ar'], creator:{'@id':authorID}
+    },
+    {
+      '@type':'WebPage','@id':page+'#page', url:page, name:headline, description, inLanguage:lang,
+      isPartOf:{'@id':websiteID}, mainEntity:{'@id':authorID}, about:[{'@id':bookID},{'@id':authorID}],
+      image
+    },
+    {
+      '@type':'Person','@id':authorID, name:'Eslam Anwar', alternateName:'إسلام أنور',
+      jobTitle:'Author', nationality:{'@type':'Country',name:'Egypt'}, url:url(), email
+    },
+    {
+      '@type':'Book','@id':bookID, name:title, author:{'@id':authorID}, inLanguage:'ar',
+      url:url('ar/#book'), image:url('images/front.webp')
+    }
+  ]
+};
+---
+<title>{headline}</title>
+<meta name="description" content={description}/>
+<meta name="author" content={name}/>
+<meta name="robots" content="index,follow,max-image-preview:large"/>
+<link rel="canonical" href={page}/>
+<link rel="alternate" hreflang="en" href={url()}/>
+<link rel="alternate" hreflang="ar" href={url('ar/')}/>
+<link rel="alternate" hreflang="x-default" href={url()}/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content={name}/>
+<meta property="og:locale" content={ar?'ar_EG':'en_US'}/>
+<meta property="og:locale:alternate" content={ar?'en_US':'ar_EG'}/>
+<meta property="og:url" content={page}/>
+<meta property="og:title" content={headline}/>
+<meta property="og:description" content={description}/>
+<meta property="og:image" content={image}/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content={alt}/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content={headline}/>
+<meta name="twitter:description" content={description}/>
+<meta name="twitter:image" content={image}/>
+<meta name="twitter:image:alt" content={alt}/>
+<script type="application/ld+json" set:html={JSON.stringify(graph).replace(/</g,'\\u003c')} />
