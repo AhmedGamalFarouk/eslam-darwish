@@ -11,14 +11,15 @@ const base = import.meta.env.BASE_URL;
     <meta name="robots" content="noindex,follow" />
     <title>Page not found | Eslam Anwar</title>
     <link rel="icon" href={base + 'favicon.svg'} type="image/svg+xml"/>
+    <meta name="theme-color" content="#fef4e3" />
   </head>
   <body>
     <main class="container missing">
       <h1>404</h1>
-      <p>Page not found</p>
-      <p lang="ar" dir="rtl">الصفحة غير موجودة</p>
-      <a class="cta" href={base}>Eslam Anwar</a>
-      <a class="more" href={base+'ar/'} lang="ar" dir="rtl">إسلام أنور</a>
+      <p>This page doesn’t exist. You can start again from the home page.</p>
+      <a class="cta" href={base}>Go to the home page</a>
+      <p lang="ar" dir="rtl">هذه الصفحة غير موجودة. يمكنك البدء من الصفحة الرئيسية.</p>
+      <a class="cta" href={base+'ar/'} lang="ar" dir="rtl">الصفحة الرئيسية</a>
     </main>
   </body>
 </html>

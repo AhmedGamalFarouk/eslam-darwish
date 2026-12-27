@@ -26,4 +26,5 @@
   --dur-short: 220ms;
   --radius-pill: 999px;
   --nav-height: clamp(5.5rem,12svh,8rem);
+  --bar-height: 4.5rem;
 }

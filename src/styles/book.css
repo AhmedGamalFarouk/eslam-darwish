@@ -1,4 +1,4 @@
-.story-links, .book-end {
+.story-links {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -6,19 +6,26 @@
 }
 .story-links { margin-block-start: var(--space-md); }
 .story-links .more { margin: 0; }
-.about a, .book-end a, .byline a, .notes .more {
-  text-decoration: underline;
+.about a, .byline a {
+  text-decoration: underline 1px;
   text-underline-offset: .22em;
 }
 .about a:hover, .byline a:hover { color: var(--color-accent); }
-header.container.book-bar { display:flex; justify-content:space-between; }
-.feature, .note-layout {
+.about bdi { white-space: nowrap; }
+.book-hero { position: relative; isolation: isolate; overflow: clip; padding-top: var(--nav-height); }
+.hills { position: absolute; inset-inline: 0; bottom: 0; z-index: -1; width: 100%; filter: saturate(.55); mask-image: linear-gradient(transparent 50%, var(--color-ink) 72%); }
+.feature, .notes {
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
   gap: var(--gap-columns);
-  padding-block: var(--section-gap);
 }
-.feature { align-items: center; padding-block-start: clamp(3rem, 5vw, 6rem); }
+.feature { align-items: center; padding-block: clamp(1.5rem, 3vw, 3rem) clamp(9rem, 17vw, 17rem); }
+/* The cover travels between the author page and the book page. */
+.stage, .book-art { view-transition-name: book; }
+.bar { view-transition-name: bar; }
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
 .book-art { display: grid; place-items: center; isolation: isolate; }
 .book-art::before {
   content: '';
@@ -55,8 +62,19 @@ header.container.book-bar { display:flex; justify-content:space-between; }
   color: var(--color-ink-2);
 }
 .book-copy .cta { margin-top: var(--space-lg); width: fit-content; font-weight: 600; }
-.notes { background: var(--color-page); }
+.passage.parallel .container { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-2xl); }
+.parallel h2 { grid-column: 1/-1; max-width: none; }
+.parallel figure { margin: 0; max-width: 43rem; }
+.parallel [dir=rtl] + .credit { text-align: right; }
+.parallel [dir=ltr] + .credit { text-align: left; }
+.notes { padding-block: var(--section-gap); }
 .notes h2 { font-size: clamp(3.3rem, 5.2vw, 5rem); line-height: 1.1; }
+.glance { align-self: start; position: sticky; top: calc(var(--bar-height) + var(--space-xl)); }
+.glance dl { margin: var(--space-xl) 0 0; max-width: 26rem; }
+.glance dl > div { display: flex; justify-content: space-between; gap: var(--space-md); padding-block: var(--space-sm); border-top: 1px solid var(--color-rule); }
+.glance dt { color: var(--color-muted); white-space: nowrap; }
+.glance dd { margin: 0; font-weight: 600; text-align: end; }
+.answer { scroll-margin-top: var(--space-xl); }
 .answer + .answer {
   border-top: 1px solid var(--color-rule);
   padding-top: var(--space-xl);
@@ -68,19 +86,19 @@ header.container.book-bar { display:flex; justify-content:space-between; }
 }
 [dir=rtl] .answer h3 { line-height: 1.5; }
 [dir=rtl] :is(.synopsis,.answer p) { line-height: 2; }
-.notes .more { width: fit-content; margin-top: var(--space-md); font-weight:600; }
-.book-end { justify-content: space-between; background: var(--color-paper); padding-block: var(--space-xl); }
-.book-end a { padding-block: var(--space-sm); overflow-wrap:anywhere; }
 .missing { min-height:100svh; display:grid; place-content:center; justify-items:center; gap:var(--space-md); }
 @media (max-width: 54rem) {
-  .feature, .note-layout {
+  .feature, .notes, .passage.parallel .container {
     grid-template-columns: minmax(0, 1fr);
     max-width: 42rem;
     gap: var(--space-xl);
   }
-  .feature {padding-block-start: var(--space-lg);}
+  .feature { padding-block: var(--space-lg) 52vw; }
+  .hills { height: 82vw; object-fit: cover; object-position: 42% bottom; }
+  .passage.parallel .container { row-gap: var(--space-2xl); }
+  .glance { position: static; }
+  .glance dl { max-width: none; }
   .book-art { width: clamp(14rem, 65vw, 19rem); justify-self: center; }
   .book-copy h1 { font-size: clamp(2.6rem,11vw,4rem); }
   .notes h2 { font-size:clamp(2.5rem, 10vw, 3.3rem); }
-  .book-end { justify-content:center; }
 }

@@ -130,7 +130,7 @@ At 54rem and below, center the introduction above the book, collapse navigation 
 
 ## Elevation & Depth
 
-The book has a visible page block, a shaded spine and a diffuse oval shadow below it. A slight tilt responds to hover. Turning the book reveals the actual back cover. Honor reduced motion by making the change immediate. The expanded mobile menu casts a soft shadow over the page.
+The book has a visible page block, a shaded spine and a diffuse oval shadow below it. A slight tilt responds to hover. Turning the book reveals the actual back cover. On arrival the sun rises behind the book as the cover turns to face the reader. The cover then travels between the author page and the book page. These are the only authored movements. Honor reduced motion by making every change immediate. The expanded mobile menu casts a soft shadow over the page.
 
 ## Shapes
 
@@ -138,9 +138,11 @@ Preserve the rectangular jacket and the circular sun. Round the filled links, fl
 
 ## Components
 
-- **Navigation.** Underline the home link and hovered links. The language selector keeps the current section.
+- **Navigation.** The same bar serves both pages. It follows the reader on bare paper with a hairline rule, and underlines the current section or page. The language selector keeps the current section.
 - **Book.** Pair the filled discovery link with a plain excerpt link. The separate flip button names the next view and works from the keyboard.
-- **Excerpt.** Keep the source credit and underlined language switch with the text. Changing the passage language leaves the page language intact.
+- **Excerpt.** The author page shows one language at a time. The book page sets the Arabic beside its translation. Open Arabic passages with « and English ones with “. Keep the source credit and underlined language switch with the text. Changing the passage language leaves the page language intact.
+- **Book facts.** Ruled rows beneath the questions heading. The column stays in view beside the answers on wide screens.
+- **Landscape.** The hills also ground the book page. Fade the sky so no bird crosses the synopsis.
 - **Contact.** Center the underlined email address. Place copy feedback below it.
 
 ## Do's and Don'ts

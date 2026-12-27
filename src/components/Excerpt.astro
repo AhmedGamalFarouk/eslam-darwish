@@ -1,0 +1,64 @@
+---
+import type { Language } from '../catalog';
+import Icon from './Icon.astro';
+/** `parallel` sets the original beside its translation. Otherwise one shows at a time. */
+interface Props { lang: Language; parallel?: boolean }
+const { lang, parallel = false } = Astro.props;
+const ar = lang === 'ar';
+const t = (en: string, arabic: string) => ar ? arabic : en;
+const passages = {
+  en: [
+    'I seem ordinary to you. Even pleasant. I’m at your school, your university, your workplace. I live next door.',
+    'I use my skills, connections and knowledge to secure my rights. Yet you may see me use my wits to steal the rights of others.',
+    'Me, me, me… How do you see me?',
+  ],
+  ar: [
+    'أنا أبدو لك إنسان عادي بل و لطيف أيضًا تجدني في كل مكان في مدرستك وفي جامعتك و في مقر عملك ستجدني جارًا لمنزلك',
+    'أنا من يجند قدراته و معارفه و معلوماته للحصول على حقوقه وقد تراني أسخر ذكائي وألاعيبي لاختلاس حقوق الآخرين',
+    'أنا أنا أنا ...... فكيف أنت تراني؟',
+  ],
+};
+const credit = {
+  en: t('Selected passages translated from Arabic','مقاطع مختارة مترجمة إلى الإنجليزية'),
+  ar: t('Selected passages in the original Arabic','مقاطع مختارة من النص الأصلي'),
+};
+const order: Language[] = ar ? ['ar','en'] : ['en','ar'];
+---
+<section class:list={['passage', { parallel }]} id="excerpt" data-nav="book" aria-labelledby="excerpt-title">
+  <div class="container">
+    <h2 id="excerpt-title">{t('From the back cover','من الغلاف الخلفي')}</h2>
+    {parallel ? order.map(code => (
+      <figure>
+        <blockquote lang={code} dir={code === 'ar' ? 'rtl' : 'ltr'}>{passages[code].map(text => <p>{text}</p>)}</blockquote>
+        <figcaption class="credit">{credit[code]}</figcaption>
+      </figure>
+    )) : (
+      <div class="quotation">
+        {order.map(code => (
+          <blockquote lang={code} dir={code === 'ar' ? 'rtl' : 'ltr'} id={'excerpt-' + code} hidden={code !== lang}>
+            {passages[code].map(text => <p>{text}</p>)}
+          </blockquote>
+        ))}
+        <p class="credit" data-en={credit.en} data-ar={credit.ar}>{credit[lang]}</p>
+        <button class="switch" hidden aria-controls="excerpt-en excerpt-ar" data-en={t('Read in English','اقرأ بالإنجليزية')} data-ar={t('Read in Arabic','اقرأ بالعربية')}>
+          <Icon name="globe"/><span>{t('Read in Arabic','اقرأ بالإنجليزية')}</span>
+        </button>
+      </div>
+    )}
+  </div>
+</section>
+<script>
+  const change = document.querySelector<HTMLButtonElement>('.switch');
+  if (change) {
+    const english = document.querySelector<HTMLElement>('#excerpt-en')!;
+    const arabic = document.querySelector<HTMLElement>('#excerpt-ar')!;
+    const credit = document.querySelector<HTMLElement>('.credit')!;
+    change.hidden = false;
+    change.addEventListener('click', () => {
+      english.hidden = !english.hidden;
+      arabic.hidden = !english.hidden;
+      change.querySelector('span')!.textContent = (english.hidden ? change.dataset.en : change.dataset.ar)!;
+      credit.textContent = (english.hidden ? credit.dataset.ar : credit.dataset.en)!;
+    });
+  }
+</script>

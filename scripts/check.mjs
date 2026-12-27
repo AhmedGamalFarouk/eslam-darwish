@@ -19,6 +19,10 @@ if (publish) {
   assert(!robots.includes('Sitemap:'));
   if (!site) console.warn('Local build without SITE_URL. Sitemap omitted.');
 }
+const guide = read('llms.txt');
+for (const route of ['', 'ar/', 'books/ana-wa-naim-al-jahl/', 'ar/books/ana-wa-naim-al-jahl/']) {
+  assert(guide.includes('](' + root + route + ')'), 'llms.txt is missing ' + route);
+}
 assert(read('404.html').includes('content="noindex,follow"'));
 const titles = new Set();
 const descriptions = new Set();
@@ -59,17 +63,21 @@ for (const path of ['', bookPath]) {
     assert.equal(book.image['@id'], entity('ImageObject')['@id']);
     assert.equal(author.name, 'Eslam Anwar');
     assert.equal(author.alternateName, 'إسلام أنور');
+    assert.equal((body.match(/aria-current=/g) || []).length, 1, 'One current menu item on ' + route);
     assert(body.includes('mailto:' + author.email));
     assert(body.includes('href="' + base + (lang === 'en' ? 'ar/' : '') + path + '"'));
     if (path) {
       assert(body.includes(book.description));
-      assert.equal([...body.matchAll(/<h3\b/g)].length, 4);
+      assert.equal([...body.matchAll(/<h3\b/g)].length, 5);
+      const trail = entity('BreadcrumbList').itemListElement;
+      assert.deepEqual(trail.map(step => step.item), [root + (lang === 'en' ? '' : 'ar/'), page]);
+      assert(['en', 'ar'].every(code => body.includes('<blockquote lang="' + code + '"')), 'Parallel excerpt');
     } else assert(body.includes('href="' + base + route + bookPath + '"'));
     const card = 'images/' + (path ? 'book-' : 'share-') + lang + '.jpg';
     assert(html.includes('property="og:image" content="' + root + card + '"'));
     assert(html.includes('name="twitter:image" content="' + root + card + '"'));
     assert(existsSync('dist/' + card));
-    for (const [,link] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    for (const [,link] of html.matchAll(/(?:href|src|srcset)="([^"]+)"/g)) {
       if (!link.startsWith('#') && !link.startsWith('/')) continue;
       const [location, hash] = link.split('#');
       assert(!location || location.startsWith(base), 'Wrong base path for ' + link);

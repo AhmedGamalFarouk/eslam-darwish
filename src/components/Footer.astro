@@ -1,0 +1,43 @@
+---
+import { author, type Language } from '../catalog';
+import Icon from './Icon.astro';
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const t = (en: string, arabic: string) => lang === 'ar' ? arabic : en;
+const { email } = author;
+---
+<footer id="contact">
+  <div class="container">
+    <h2>{t('Write to me','راسلني')}</h2>
+    <div class="mail">
+      <a href={'mailto:'+email} dir="ltr">{email}</a>
+      <button class="copy" hidden aria-label={t('Copy email address','انسخ البريد الإلكتروني')}><Icon name="copy"/><Icon name="check"/></button>
+      <span class="result" role="status" data-ok={t('Email address copied','تم نسخ البريد الإلكتروني')} data-fail={t('Select the address to copy it manually.','حدّد العنوان لنسخه يدويًا.')}></span>
+    </div>
+    <div class="end">
+      <small>© {new Date().getFullYear()} {author[lang]}</small>
+      <a href="#main">{t('Back to top','العودة للأعلى')}<Icon name="up"/></a>
+    </div>
+  </div>
+</footer>
+<script>
+  const copy = document.querySelector<HTMLButtonElement>('.copy')!;
+  const status = document.querySelector<HTMLElement>('.result')!;
+  if (navigator.clipboard) copy.hidden = false;
+  let reset: number;
+  copy.onclick = async () => {
+    clearTimeout(reset);
+    try {
+      await navigator.clipboard.writeText(document.querySelector('.mail a')!.textContent!.trim());
+      status.textContent = status.dataset.ok!;
+      copy.classList.add('copied');
+    } catch {
+      status.textContent = status.dataset.fail!;
+    }
+    reset = window.setTimeout(() => {
+      status.textContent = '';
+      copy.classList.remove('copied');
+    }, 3000);
+  };
+</script>
+

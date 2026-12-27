@@ -1,8 +1,11 @@
 ---
 import display from '@fontsource-variable/newsreader/files/newsreader-latin-standard-normal.woff2?url';
 import arabicDisplay from '@fontsource/amiri/files/amiri-arabic-400-normal.woff2?url';
-import { author, book } from '../catalog';
+import { book } from '../catalog';
 import Search from './Search.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import Picture from './Picture.astro';
 import Reading from './Reading.astro';
 import Icon from './Icon.astro';
 import '../styles/site.css';
@@ -14,15 +17,7 @@ const ar = lang === 'ar';
 const t = (en: string, arabic: string) => ar ? arabic : en;
 const base = import.meta.env.BASE_URL;
 const images = base + 'images/';
-const email = author.email;
-const name = author[lang];
 const title = book.title;
-const nav = [
-  ['home', t('Home','الرئيسية')],
-  ['book', t('The Book','الكتاب')],
-  ['about', t('About Me','عنّي')],
-  ['contact', t('Contact','تواصل معي')],
-];
 ---
 <!DOCTYPE html>
 <html lang={lang} dir={ar ? 'rtl' : 'ltr'}>
@@ -31,27 +26,13 @@ const nav = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href={ar ? arabicDisplay : display}/>
     <Search {lang} />
-    <link rel="icon" href={base+'favicon.svg'} type="image/svg+xml"/>
   </head>
   <body>
     <a class="skip" href="#main">{t('Skip to content','تخطّ إلى المحتوى')}</a>
+    <Header {lang} />
     <main id="main">
       <section id="home" class="hero" aria-labelledby="author">
-        <img class="landscape" src={images+'valley.webp'} fetchpriority="high" alt="" width="1774" height="887" />
-        <header class="container">
-          <a href="#home" class="signature" dir="ltr" lang="en">Eslam Anwar</a>
-          <nav id="navigation" aria-label={t('Main','الرئيسية')}>
-            {nav.map(([id,label]) => <a href={'#'+id}>{label}</a>)}
-          </nav>
-          <div class="tools">
-            <a class="language" href={ar ? base : base+'ar/'} lang={ar?'en':'ar'} data-language>
-              <Icon name="globe"/>{t('العربية','English')}
-            </a>
-            <button class="menu" hidden aria-expanded="false" aria-controls="navigation" aria-label={t('Menu','القائمة')}>
-              <Icon name="menu"/><Icon name="close"/>
-            </button>
-          </div>
-        </header>
+        <Picture name="valley" narrow="valley-narrow" class="landscape" fetchpriority="high" alt="" width="1774" height="887" />
         <div class="container scene">
           <div class="intro">
             <h1 id="author">{t('Eslam','إسلام')}{' '}<br/>{t('Anwar','أنور')}<span class="period" aria-hidden="true">.</span></h1>
@@ -62,14 +43,14 @@ const nav = [
             </div>
           </div>
           <div class="stage">
-            <div style={`--print: url("${images}valley.webp")`} class="orb" aria-hidden="true"></div>
+            <div style={`--print: url("${images}valley.avif")`} class="orb" aria-hidden="true"></div>
             <div class="volume">
               <div class="binding" dir="ltr">
                 <div class="face front">
-                  <img width="514" height="737" src={images+'front.webp'} alt={t('Front cover of ','غلاف كتاب ')+title} fetchpriority="high"/>
+                  <Picture name="front" width="514" height="737" alt={t('Front cover of ','غلاف كتاب ')+title} fetchpriority="high"/>
                 </div>
                 <div class="face back">
-                  <img width="514" height="737" src={images+'back.webp'} fetchpriority="low" alt={t('Back cover of ','الغلاف الخلفي لكتاب ')+title} />
+                  <Picture name="back" width="514" height="737" fetchpriority="low" alt={t('Back cover of ','الغلاف الخلفي لكتاب ')+title} />
                 </div>
                 <img class="spine" width="42" height="737" src={images+'spine.webp'} alt=""/>
                 <div class="paper edge"></div><div class="paper top"></div><div class="paper bottom"></div>
@@ -80,8 +61,9 @@ const nav = [
         </div>
         <a class="scroll" href="#book" aria-label={t('Scroll to the book','انتقل إلى الكتاب')}><Icon name="down"/></a>
       </section>
-      <Reading {lang} {email} {images} {title} {name} />
+      <Reading {lang} {images} {title} />
     </main>
+    <Footer {lang} />
     <script>
       const stage = document.querySelector<HTMLElement>('.stage')!;
       const flip = stage.querySelector('button')!;
@@ -93,34 +75,6 @@ const nav = [
         label.textContent = (turned ? flip.dataset.back : flip.dataset.front)!;
       });
       stage.querySelector('.volume')!.addEventListener('click', () => flip.click());
-      const header = document.querySelector('header')!;
-      const menu = header.querySelector('button')!;
-      menu.hidden = false;
-      const toggle = (open: boolean) => {
-        header.classList.toggle('open',open);
-        menu.setAttribute('aria-expanded', String(open));
-      };
-      menu.onclick = () => {
-        const open = !header.classList.contains('open');
-        toggle(open);
-        if (open) header.querySelector<HTMLAnchorElement>('nav a')!.focus();
-      };
-      document.addEventListener('click',e => {
-        if (!menu.contains(e.target as Node)) toggle(false);
-      });
-      header.addEventListener('focusout',e => {
-        if (!header.contains(e.relatedTarget as Node)) toggle(false);
-      });
-      document.addEventListener('keydown',e => {
-        if (e.key === 'Escape' && header.classList.contains('open')) {
-          toggle(false);
-          menu.focus();
-        }
-      });
-      const language = header.querySelector<HTMLAnchorElement>('[data-language]')!;
-      function keepSection(){ language.hash = location.hash; }
-      keepSection();
-      window.addEventListener('hashchange',keepSection);
     </script>
   </body>
 </html>

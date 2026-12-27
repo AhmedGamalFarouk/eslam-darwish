@@ -1,0 +1,81 @@
+---
+import { paths, type Language, type Page } from '../catalog';
+import Icon from './Icon.astro';
+interface Props { lang: Language; kind?: Page }
+const { lang, kind = 'author' } = Astro.props;
+const ar = lang === 'ar';
+const t = (en: string, arabic: string) => ar ? arabic : en;
+const base = import.meta.env.BASE_URL;
+const other = ar ? 'en' : 'ar';
+const isBook = kind === 'book';
+const home = isBook ? base + paths.author[lang] : '';
+const nav = [
+  [home || '#home', t('Home','الرئيسية')],
+  [isBook ? base + paths.book[lang] : '#book', t('The Book','الكتاب')],
+  [home + '#about', t('About Me','عنّي')],
+  ['#contact', t('Contact','تواصل معي')],
+];
+---
+<header class="bar">
+  <div class="container">
+    <a href={home || '#home'} class="signature" dir="ltr" lang="en">Eslam Anwar</a>
+    <nav id="navigation" aria-label={t('Main','الرئيسية')}>
+      {nav.map(([href,label],i) => <a href={href} aria-current={i !== (isBook ? 1 : 0) ? undefined : isBook ? 'page' : 'location'}>{label}</a>)}
+    </nav>
+    <div class="tools">
+      <a class="language" href={base + paths[kind][other]} lang={other} hreflang={other}>
+        <Icon name="globe"/>{t('العربية','English')}
+      </a>
+      <button class="menu" hidden aria-expanded="false" aria-controls="navigation" aria-label={t('Menu','القائمة')}>
+        <Icon name="menu"/><Icon name="close"/>
+      </button>
+    </div>
+  </div>
+</header>
+<script>
+  const header = document.querySelector<HTMLElement>('.bar')!;
+  const menu = header.querySelector('button')!;
+  menu.hidden = false;
+  const toggle = (open: boolean) => {
+    header.classList.toggle('open',open);
+    menu.setAttribute('aria-expanded', String(open));
+  };
+  menu.onclick = () => {
+    const open = !header.classList.contains('open');
+    toggle(open);
+    if (open) header.querySelector<HTMLAnchorElement>('nav a')!.focus();
+  };
+  document.addEventListener('click',e => {
+    if (!menu.contains(e.target as Node)) toggle(false);
+  });
+  header.addEventListener('focusout',e => {
+    if (!header.contains(e.relatedTarget as Node)) toggle(false);
+  });
+  document.addEventListener('keydown',e => {
+    if (e.key === 'Escape' && header.classList.contains('open')) {
+      toggle(false);
+      menu.focus();
+    }
+  });
+
+  // Follow the reader, so the menu marks the section and the language link keeps the place.
+  const language = header.querySelector<HTMLAnchorElement>('.language')!;
+  const links = [...header.querySelectorAll<HTMLAnchorElement>('nav a')];
+  const onePage = !links.some(link => link.getAttribute('aria-current') === 'page');
+  const sections = [...document.querySelectorAll<HTMLElement>('section[id], footer[id]')];
+  const onScroll = () => {
+    const scrolled = scrollY > 24;
+    header.classList.toggle('scrolled', scrolled);
+    // The footer can be too short to reach the reading line, so the end of the page counts as well.
+    const atEnd = scrolled && innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+    const current = atEnd ? sections.at(-1)! : sections.findLast(section => section.getBoundingClientRect().top <= innerHeight * .4) ?? sections[0];
+    language.hash = scrolled ? current.id : '';
+    if (onePage) for (const link of links) {
+      if (link.hash === '#' + (current.dataset.nav || current.id)) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  };
+  header.classList.add('live');
+  onScroll();
+  addEventListener('scroll', onScroll, { passive: true });
+</script>

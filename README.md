@@ -26,15 +26,18 @@ npm ci
 npm run dev
 ```
 
-Run `npm test` for deployment URL tests. `npm run build` produces static files, then validates the four pages, local links and anchors, unique metadata, reciprocal language links, JSON-LD relationships, sharing cards, indexing directives, sitemap policy and 404 page. Run `npm run preview` to inspect the result.
+Run `npm test` for deployment URL tests. `npm run build` produces static files, then validates the four pages, local links and anchors, unique metadata, reciprocal language links, `llms.txt`, JSON-LD relationships, sharing cards, indexing directives, sitemap policy and 404 page. Run `npm run preview` to inspect the result.
 
 For local testing, you can set `SITE_URL` to the local preview URL. Local builds without it use relative URLs and omit the sitemap. Cloudflare builds ignore this local setting.
 
 ## Content
 
 - `src/catalog.ts` contains author details, book information, routes and localized search copy.
-- `src/components/Author.astro` and `Reading.astro` contain the interactive jacket, author introduction and excerpts. `src/pages/[...path].astro` builds the two book pages from the same catalog.
+- `src/components/Author.astro` and `Reading.astro` contain the interactive jacket and author introduction. `src/pages/[...path].astro` builds the two book pages from the same catalog.
+- `src/components/Header.astro`, `Footer.astro` and `Excerpt.astro` are shared by both page types.
 - `src/components/Search.astro` connects both languages to the same author and Arabic book. All answers are reader-visible. They are based on the supplied cover and author information.
-- `public/images/` contains the supplied cover panels, generated desert panorama and four 1200 × 630 sharing cards. Fontsource provides local fonts.
+- `src/pages/llms.txt.ts` summarizes the author and book for AI assistants, from the same catalog.
+- `public/_headers` sets Cloudflare Pages caching. Images are cached for one day under fixed names.
+- `public/images/` holds each picture as AVIF for browsers and WebP for older browsers and image search. When you replace one, export both. `valley-narrow.avif` is the phone crop of the landscape. The folder contains the supplied cover panels, generated desert panorama and four 1200 × 630 sharing cards. Fontsource provides local fonts.
 
 The English title is a descriptive translation. Only selected back-cover passages have been translated. Add publisher details, an ISBN, available editions and purchase links only when confirmed by the author.

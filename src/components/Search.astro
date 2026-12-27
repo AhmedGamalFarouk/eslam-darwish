@@ -33,6 +33,13 @@ const graph = {
       mainEntity: isBook ? bookRef : authorRef, about: [bookRef, authorRef],
       primaryImageOfPage: coverRef, image,
     },
+    ...(isBook ? [{
+      '@type': 'BreadcrumbList', '@id': page + '#breadcrumb',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: author[lang], item: url(paths.author[lang]) },
+        { '@type': 'ListItem', position: 2, name: ar ? book.title : book.transliteration, item: page },
+      ],
+    }] : []),
     {
       '@type': 'Person', ...authorRef, name: author.en, alternateName: author.ar,
       description: person, jobTitle: ar ? 'كاتب' : 'Author',
@@ -40,7 +47,7 @@ const graph = {
       url: url(), email: author.email,
     },
     {
-      '@type': 'Book', ...bookRef, name: book.title, alternateName: book.transliteration,
+      '@type': 'Book', ...bookRef, name: book.title, alternateName: [book.transliteration, book.translation],
       description: book.synopsis[lang], author: authorRef, inLanguage: 'ar',
       url: url(paths.book.ar), image: coverRef,
       mainEntityOfPage: [url(paths.book.ar), url(paths.book.en)],
@@ -56,6 +63,9 @@ const graph = {
 <title>{headline}</title>
 <meta name="description" content={description}/>
 <meta name="author" content={author[lang]}/>
+<meta name="theme-color" content="#fef4e3"/>
+<link rel="icon" href={base + 'favicon.svg'} type="image/svg+xml"/>
+<link rel="apple-touch-icon" href={base + 'apple-touch-icon.png'}/>
 <meta name="robots" content={preview ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1'}/>
 <link rel="canonical" href={page}/>
 <link rel="alternate" hreflang="en" href={url(pair.en)}/>
