@@ -16,13 +16,17 @@ test('Never canonicalize to an ephemeral deployment or branch alias', () => {
   }
 });
 
-test('The public address wins, including a subdirectory', () => {
-  const data = resolveDeployment({ ...production, SITE_URL: 'https://example.org/author' });
-  assert.equal(data.site.href, 'https://example.org/author/');
+test('Pages ignores local URL settings and requires the assigned pages.dev hostname', () => {
+  const env = { ...production, SITE_URL: 'http://localhost:4341/' };
+  assert.equal(resolveDeployment(env).site.href, 'https://author-demo.pages.dev/');
+  assert.throws(() => resolveDeployment({ ...env, CF_PAGES_URL: '' }), /CF_PAGES_URL/);
+  assert.throws(() => resolveDeployment({ ...env, CF_PAGES_URL: 'https://example.org/' }), /pages.dev/);
+  assert.equal(resolveDeployment({ SITE_URL: env.SITE_URL }).site.href, env.SITE_URL);
 });
 
-test('Keep previews separate from production even with a custom domain', () => {
-  const env = { ...production, CF_PAGES_BRANCH: 'review', SITE_URL: 'https://example.org' };
+test('Keep previews separate while linking to the production Pages address', () => {
+  const env = { ...production, CF_PAGES_BRANCH: 'review', CF_PAGES_URL: 'https://review.author-demo.pages.dev' };
+  assert.equal(resolveDeployment(env).site.href, 'https://author-demo.pages.dev/');
   assert.equal(resolveDeployment(env).preview, true);
   assert.equal(resolveDeployment({ ...env, PRODUCTION_BRANCH: 'review' }).preview, false);
 });

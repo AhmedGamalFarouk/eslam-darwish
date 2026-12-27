@@ -4,17 +4,18 @@ export function resolveDeployment(env) {
   const preview = env.CF_PAGES === '1' && Boolean(env.CF_PAGES_BRANCH)
     && env.CF_PAGES_BRANCH !== (env.PRODUCTION_BRANCH || 'main');
 
-  // Pages injects a deployment URL which may contain a commit hash or branch alias.
-  let address = env.SITE_URL?.trim();
-  if (!address && env.CF_PAGES_URL) {
-    const url = new URL(env.CF_PAGES_URL);
-    const project = url.hostname.match(/(?:^|\.)([a-z0-9-]+)\.pages\.dev$/);
-    address = project ? 'https://' + project[1] + '.pages.dev/' : url.origin;
+  // Publish only the stable Pages hostname, even on hash and branch deployments.
+  if (env.CF_PAGES === '1' || env.CF_PAGES_URL) {
+    if (!env.CF_PAGES_URL) throw new Error('Missing Cloudflare Pages deployment URL (CF_PAGES_URL).');
+    const { hostname } = new URL(env.CF_PAGES_URL);
+    const project = hostname.match(/(?:^|\.)([a-z0-9-]+)\.pages\.dev$/);
+    if (!project) throw new Error('Expected a pages.dev hostname in CF_PAGES_URL.');
+    return { preview, site: new URL('https://' + project[1] + '.pages.dev/') };
   }
-  if (!address) {
-    if (env.CF_PAGES === '1') throw new Error('Missing CF_PAGES_URL. Set SITE_URL to your production URL.');
-    return { preview, site: undefined };
-  }
+
+  // Optional local testing only.
+  const address = env.SITE_URL?.trim();
+  if (!address) return { preview, site: undefined };
   const site = new URL(address);
   if (!/^https?:$/.test(site.protocol) || site.search || site.hash || site.username || site.password
       || /[&<>"]/.test(site.pathname)) {

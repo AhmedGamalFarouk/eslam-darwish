@@ -11,8 +11,7 @@ Static bilingual Astro website for the Egyptian author of **أنا ونعيم ا
 
 Connect the GitHub repository in Pages. Use **main** as the production branch and leave the root directory at the repository root. Choose **Astro** with **npm run build** as the build command and **dist** as the output folder. The project pins Node in `.node-version`. No server adapter or Functions are required.
 
-- **Default Pages address.** Leave `SITE_URL` empty. The build derives the stable project address from `CF_PAGES_URL`, stripping deployment hashes and branch aliases.
-- **Custom domain.** After connecting the domain, set `SITE_URL` to its full HTTPS address in Pages, then rebuild. Apply the same value to preview builds if their canonical links should reference the custom domain. Redirect secondary domains to the primary domain after verifying the live site.
+- **Website address.** Cloudflare supplies `CF_PAGES_URL`. The build uses the stable `https://<project>.pages.dev/` address for canonical links, language alternates, social previews, structured data and the sitemap. It strips deployment hashes and branch aliases. No domain configuration is needed.
 - **Preview branches.** Builds where `CF_PAGES_BRANCH` differs from `main` carry a noindex directive and omit the sitemap. Set `PRODUCTION_BRANCH` in both environments if you rename the production branch.
 - **After launch.** Check the live canonical URLs, `/robots.txt`, `/sitemap.xml` and an invalid path. Verify that production pages are indexable and that the custom 404 returns HTTP 404. Check crawler access at the Cloudflare edge. Submit the sitemap in Google Search Console and Bing Webmaster Tools.
 
@@ -29,7 +28,7 @@ npm run dev
 
 Run `npm test` for deployment URL tests. `npm run build` produces static files, then validates the four pages, local links and anchors, unique metadata, reciprocal language links, JSON-LD relationships, sharing cards, indexing directives, sitemap policy and 404 page. Run `npm run preview` to inspect the result.
 
-Outside Cloudflare, set `SITE_URL` in the environment or copy `.env.example` to `.env` for a production-style build. With no domain configured, local builds use relative URLs and omit the sitemap.
+For local testing, you can set `SITE_URL` to the local preview URL. Local builds without it use relative URLs and omit the sitemap. Cloudflare builds ignore this local setting.
 
 ## Content
 

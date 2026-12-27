@@ -3,7 +3,7 @@
 ## Platform
 Public author website for web browsers.
 ## Stack
-Framework selection delegated. Astro static pages with localized content and minimal client JavaScript. Hosting undecided.
+Framework selection delegated. Astro static pages with localized content and minimal client JavaScript. Deployment target is Cloudflare Pages using its assigned pages.dev address.
 ## Users
 Assumed audience is Arabic-speaking readers and English-speaking visitors discovering Eslam Anwar.
 ## Product Purpose
