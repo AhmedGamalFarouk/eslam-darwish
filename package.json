@@ -13,11 +13,8 @@
     "node": ">=22.23.4"
   },
   "dependencies": {
-    "@fontsource-variable/dm-sans": "^6.0.0",
-    "@fontsource-variable/newsreader": "^6.0.1",
-    "@fontsource-variable/noto-sans-arabic": "^6.0.0",
-    "@fontsource/allison": "^6.0.1",
-    "@fontsource/amiri": "^6.0.0",
+    "@fontsource/rakkas": "^6.0.0",
+    "@fontsource/zain": "^6.0.0",
     "astro": "^7.5.3"
   },
   "devDependencies": {

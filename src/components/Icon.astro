@@ -12,6 +12,6 @@ const paths = {
  copy: 'M8 8h13v13H8zM16 5V3H3v13h2',
  check: 'm4 13 5 5L20 6',
 };
-type Props = {name: keyof typeof paths};
+type Props = {name: keyof typeof paths; class?: string};
 ---
-<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d={paths[Astro.props.name]} /></svg>
+<svg class={Astro.props.class} aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d={paths[Astro.props.name]} /></svg>

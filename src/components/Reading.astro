@@ -1,36 +1,54 @@
 ---
-import { paths, book } from '../catalog';
-import type { Language } from '../catalog';
+import { paths, book, type Language } from '../catalog';
 import Excerpt from './Excerpt.astro';
 import Icon from './Icon.astro';
-import Picture from './Picture.astro';
-interface Props { lang: Language; title: string; images: string }
-const {lang, title, images} = Astro.props;
-const ar = lang==='ar';
-const t = (en: string,arabic: string) => ar?arabic:en;
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const ar = lang === 'ar';
+const t = (en: string, arabic: string) => ar ? arabic : en;
+const base = import.meta.env.BASE_URL;
+const copies = [t('Your doctor','طبيبك'), t('Your neighbor','جارك'), t('Your lawyer','محاميك'), t('And you?','وأنت؟')];
 ---
-<section id="book" class="book container" aria-labelledby="title">
-  <div class="jacket">
-    <a href={images+'back.webp'} aria-label={t('Open full-size back cover','اعرض الغلاف الخلفي بالحجم الكامل')}>
-      <Picture name="back" loading="lazy" fetchpriority="low" width="514" height="737" alt={t('Arabic text on the back cover','نص الغلاف الخلفي')} />
-    </a>
-  </div>
-  <div class="story">
-    <h2 id="title" dir="rtl" lang="ar">{title}</h2>
-    {!ar && <p class="translation">{book.translation}</p>}
-    <p>{t('He could be your doctor, your neighbor, or the voice inside your head.', 'تأتمنه على صحتك حين يكون طبيبك، وتلقي عليه السلام كل صباح حين يكون جارك. فماذا لو كان الشخص الذي يدافع عن حقوقه هو نفسه من يعرف كيف يسلب غيرك حقّه؟')}</p>
-    <p>{t('In Eslam Anwar’s Arabic debut, a familiar stranger asks you to judge him.', 'في كتابه الأول، يترك إسلام أنور لهذا الرجل مساحة ليحكي عن نفسه، وفي النهاية لديه سؤال لك.')}</p>
-    <div class="story-links">
-      <a class="more" href="#excerpt">{t('Read his words','اقرأ كلماته')}<Icon name="down"/></a>
-      <a class="more" href={import.meta.env.BASE_URL + paths.book[lang]}>{t('About the book','عن الكتاب ومعنى العنوان')}<Icon name="arrow"/></a>
+<section id="book" class="cast" aria-labelledby="title">
+  <div class="wrap">
+    <ul class="copies">
+      {copies.map((label, i) => {
+        const empty = i === copies.length - 1;
+        return (
+          <li>
+            <div class="hang" aria-hidden="true">
+              <svg class="strings" viewBox="60 0 530 2085">
+                {empty
+                  ? <><path d="M205-3000 150 1180M330-3000 480 1300M280-3000 300 960"/><g fill="currentColor"><circle cx="150" cy="1190" r="16"/><circle cx="480" cy="1310" r="16"/><circle cx="300" cy="970" r="16"/></g></>
+                  : <path d="M205-3000 166 757M330-3000 460 757M280-3000 295 525"/>}
+              </svg>
+              {!empty && <img src={base + 'images/man.svg'} loading="lazy" alt="" width="530" height="1565" />}
+            </div>
+            <p>{label}</p>
+          </li>
+        );
+      })}
+    </ul>
+    <div class="story">
+      <div>
+        <h2 id="title" dir="rtl" lang="ar">{book.title}</h2>
+        {!ar && <p class="translation">{book.translation}</p>}
+      </div>
+      <div class="text">
+        <p>{t('He could be your doctor, your neighbor, or the voice inside your head.', 'تأتمنه على صحتك حين يكون طبيبك، وتلقي عليه السلام كل صباح حين يكون جارك. فماذا لو كان الشخص الذي يدافع عن حقوقه هو نفسه من يعرف كيف يسلب غيرك حقّه؟')}</p>
+        <p>{t('In Eslam Anwar’s Arabic debut, a familiar stranger asks you to judge him.', 'في كتابه الأول، يترك إسلام أنور لهذا الرجل مساحة ليحكي عن نفسه، وفي النهاية لديه سؤال لك.')}</p>
+        <div class="links">
+          <a class="more" href="#excerpt">{t('Read his words','اقرأ كلماته')}<Icon name="down"/></a>
+          <a class="more" href={base + paths.book[lang]}>{t('About the book','عن الكتاب ومعنى العنوان')}<Icon name="arrow"/></a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 <Excerpt {lang} />
-<section id="about" class="about container" aria-labelledby="about-title">
-  <h2 id="about-title">{t('About me','عنّي')}</h2>
-  <div>
-    <p>{t('I’m Eslam Anwar, an Egyptian author. In my debut, ', 'أنا إسلام أنور، كاتب مصري. في كتابي الأول «')}<a href={import.meta.env.BASE_URL + paths.book[lang]}><bdi lang="ar" dir="rtl">{title}</bdi></a>{t(', I ask how much of ourselves we might recognize in someone we’re quick to judge.', '» أتساءل عن الأشخاص الذين نلتقي بهم كل يوم. كم من ملامحنا قد نجدها في شخص نتسرّع في الحكم عليه؟')}</p>
-    <span dir="ltr" class="signature" lang="en" aria-hidden="true">Eslam Anwar</span>
+<section id="about" class="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <h2 id="about-title">{t('About me','عنّي')}</h2>
+    <p>{t('I’m Eslam Anwar, an Egyptian author. In my debut, ', 'أنا إسلام أنور، كاتب مصري. في كتابي الأول «')}<a href={base + paths.book[lang]}><bdi lang="ar" dir="rtl">{book.title}</bdi></a>{t(', I ask how much of ourselves we might recognize in someone we’re quick to judge.', '» أتساءل عن الأشخاص الذين نلتقي بهم كل يوم. كم من ملامحنا قد نجدها في شخص نتسرّع في الحكم عليه؟')}</p>
   </div>
 </section>

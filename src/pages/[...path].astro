@@ -1,6 +1,6 @@
 ---
 import { author, book, paths, type Language } from '../catalog';
-import arabicDisplay from '@fontsource/amiri/files/amiri-arabic-400-normal.woff2?url';
+import arabicDisplay from '@fontsource/rakkas/files/rakkas-arabic-400-normal.woff2?url';
 import Excerpt from '../components/Excerpt.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
@@ -84,24 +84,29 @@ const facts = [
     <a class="skip" href="#main">{t('Skip to content', 'تخطّ إلى المحتوى')}</a>
     <Header {lang} kind="book" />
     <main id="main">
-      <section class="book-hero" id="book" aria-labelledby="title">
-        <Picture name="valley" narrow="valley-narrow" class="hills" alt="" width="1774" height="887" />
-        <div class="container feature">
-          <div class="book-art">
-            <Picture name="front" width="514" height="737" fetchpriority="high"
-              alt={t('Cover of Ana wa Na’im al-Jahl by Eslam Anwar', 'غلاف كتاب أنا ونعيم الجهل لإسلام أنور')} />
-          </div>
-          <div class="book-copy">
-            <h1 id="title" lang="ar" dir="rtl">{book.title}</h1>
-            <p class="romanization" dir="ltr" lang="en">{book.transliteration}</p>
-            <p class="byline">{t('By ', 'تأليف ')}<a href={home + '#about'}>{author[lang]}</a></p>
-            <p class="synopsis">{book.synopsis[lang]}</p>
-            <a class="cta" href="#excerpt"><Icon name="book"/>{t('Read an excerpt', 'اقرأ مقتطفًا')}</a>
+      <section class="billing" id="book" aria-labelledby="title">
+        <img class="hills" src={import.meta.env.BASE_URL + 'images/hills.avif'} alt="" width="1774" height="457" />
+        <div class="wrap">
+          <h1 id="title" lang="ar" dir="rtl">{book.title.split(' ').map((word, i) => <>{i > 0 && ' '}<span class="hang">{word}</span></>)}</h1>
+          <div class="program">
+            <div class="names">
+              <p class="romanization" dir="ltr" lang="en">{book.transliteration}</p>
+              <p class="byline">{t('By ', 'تأليف ')}<a href={home + '#about'}>{author[lang]}</a></p>
+            </div>
+            <div class="cover hang">
+              <Picture name="front" width="514" height="737" fetchpriority="high"
+                alt={t('Cover of Ana wa Na’im al-Jahl by Eslam Anwar', 'غلاف كتاب أنا ونعيم الجهل لإسلام أنور')} />
+            </div>
+            <div>
+              <p class="synopsis">{book.synopsis[lang]}</p>
+              <a class="cta" href="#excerpt"><Icon name="book"/>{t('Read an excerpt', 'اقرأ مقتطفًا')}</a>
+            </div>
           </div>
         </div>
       </section>
       <Excerpt {lang} parallel />
-      <section class="notes container" aria-labelledby="notes-title">
+      <section class="notes" aria-labelledby="notes-title">
+        <div class="wrap">
         <div class="glance">
           <h2 id="notes-title">{t('Reading the cover', 'قراءة في الغلاف')}</h2>
           <dl>
@@ -118,8 +123,10 @@ const facts = [
             </section>
           ))}
         </div>
+        </div>
       </section>
     </main>
     <Footer {lang} />
+    <script>import '../swing';</script>
   </body>
 </html>

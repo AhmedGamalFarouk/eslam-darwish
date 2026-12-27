@@ -7,7 +7,8 @@ const t = (en: string, arabic: string) => lang === 'ar' ? arabic : en;
 const { email } = author;
 ---
 <footer id="contact">
-  <div class="container">
+  <img class="hills" src={import.meta.env.BASE_URL + 'images/hills.avif'} loading="lazy" alt="" width="1774" height="457" />
+  <div class="wrap">
     <h2>{t('Write to me','راسلني')}</h2>
     <div class="mail">
       <a href={'mailto:'+email} dir="ltr">{email}</a>

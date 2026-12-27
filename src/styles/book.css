@@ -1,104 +1,57 @@
-.story-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  column-gap: var(--space-lg);
-}
-.story-links { margin-block-start: var(--space-md); }
-.story-links .more { margin: 0; }
-.about a, .byline a {
-  text-decoration: underline 1px;
-  text-underline-offset: .22em;
-}
-.about a:hover, .byline a:hover { color: var(--color-accent); }
-.about bdi { white-space: nowrap; }
-.book-hero { position: relative; isolation: isolate; overflow: clip; padding-top: var(--nav-height); }
-.hills { position: absolute; inset-inline: 0; bottom: 0; z-index: -1; width: 100%; filter: saturate(.55); mask-image: linear-gradient(transparent 50%, var(--color-ink) 72%); }
-.feature, .notes {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
-  gap: var(--gap-columns);
-}
-.feature { align-items: center; padding-block: clamp(1.5rem, 3vw, 3rem) clamp(9rem, 17vw, 17rem); }
-/* The cover travels between the author page and the book page. */
-.stage, .book-art { view-transition-name: book; }
-.bar { view-transition-name: bar; }
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
-}
-.book-art { display: grid; place-items: center; isolation: isolate; }
-.book-art::before {
-  content: '';
-  grid-area: 1/1;
-  width: 95%;
-  aspect-ratio: 1;
-  background: var(--color-sun);
-  border-radius: 50%;
-  z-index: -1;
-}
-.book-art img {
-  grid-area: 1/1;
-  width: min(69%, 24rem);
-  box-shadow: 4px 5px 0 var(--color-page), 6px 7px 0 var(--color-edge), 14px 26px 36px var(--color-shadow);
-  transform: rotate(-5deg);
-}
-.book-copy h1 {
-  width: fit-content;
-  font-size: clamp(3.5rem, 6.5vw, 6.8rem);
-  letter-spacing: normal;
-  line-height: 1.3;
-}
-.romanization {
-  text-align: left;
-  color: var(--color-accent);
-  font: 420 clamp(1.55rem, 2.4vw, 2.5rem)/1.25 var(--font-display);
-}
-[dir=rtl] .romanization { text-align:right; }
-.byline { margin-block: var(--space-md) var(--space-lg); font-size: 1.1rem; }
-.synopsis, .answer p {
-  font-size: clamp(1.06rem, 1.4vw, 1.3rem);
-  line-height: 1.7;
-  max-width: 56ch;
-  color: var(--color-ink-2);
-}
-.book-copy .cta { margin-top: var(--space-lg); width: fit-content; font-weight: 600; }
-.passage.parallel .container { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-2xl); }
-.parallel h2 { grid-column: 1/-1; max-width: none; }
-.parallel figure { margin: 0; max-width: 43rem; }
-.parallel [dir=rtl] + .credit { text-align: right; }
-.parallel [dir=ltr] + .credit { text-align: left; }
-.notes { padding-block: var(--section-gap); }
-.notes h2 { font-size: clamp(3.3rem, 5.2vw, 5rem); line-height: 1.1; }
-.glance { align-self: start; position: sticky; top: calc(var(--bar-height) + var(--space-xl)); }
-.glance dl { margin: var(--space-xl) 0 0; max-width: 26rem; }
-.glance dl > div { display: flex; justify-content: space-between; gap: var(--space-md); padding-block: var(--space-sm); border-top: 1px solid var(--color-rule); }
-.glance dt { color: var(--color-muted); white-space: nowrap; }
-.glance dd { margin: 0; font-weight: 600; text-align: end; }
+/* The title hangs word by word in front of the cover. */
+.billing { position: relative; isolation: isolate; overflow: clip; background: var(--orange); color: var(--ink); }
+.billing .hills { opacity: .8; }
+.billing h1 { position: relative; }
+.billing h1 { display: flex; flex-wrap: wrap; justify-content: center; column-gap: .24em; font-size: min(17.5vw, 19rem); line-height: 1.05; padding-top: clamp(2rem, 5vw, 5rem); }
+.billing h1 .hang { position: relative; display: inline-block; }
+.billing h1 .hang:nth-child(2) { margin-top: .16em; }
+.billing h1 .hang::before { content: ''; position: absolute; z-index: -1; inset: auto 9% 55% 24%; height: 60vw; border-inline: 2px solid; }
+.billing h1 .hang:nth-child(2)::before { inset: auto 13% 53% 24%; }
+.billing h1 .hang:nth-child(3)::before { inset: auto 5% 55% 27%; }
+.program { display: grid; grid-template-columns: minmax(0, 1fr) clamp(15rem, 23vw, 24rem) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; padding-block: var(--space-xl) clamp(7rem, 13vw, 14rem); }
+.cover { position: relative; view-transition-name: book; }
+.cover::before { content: ''; position: absolute; z-index: -1; inset: auto 14% 99%; height: 60vw; border-inline: 2px solid; }
+.cover img { width: 100%; }
+.names { text-align: right; }
+[dir=rtl] .names { text-align: left; }
+.romanization { font: 400 clamp(1.9rem, 3.3vw, 3.5rem)/1.05 var(--font-display); }
+.byline { margin-top: var(--space-md); font-size: 1.4rem; font-weight: 700; }
+.synopsis { font-size: clamp(1.25rem, 1.55vw, 1.6rem); max-width: 27em; }
+.billing .cta { background: var(--ink); color: var(--light); margin-top: var(--space-lg); }
+.billing .cta:hover { background: var(--blue); }
+
+.parallel > .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(2rem, 6vw, 6rem); }
+.parallel h2 { grid-column: 1/-1; }
+.parallel blockquote { font-size: clamp(1.4rem, 2vw, 2.1rem); }
+.parallel blockquote p:last-child { font-size: clamp(2.75rem, 5.2vw, 6rem); }
+.parallel figcaption { margin-top: var(--space-lg); }
+.parallel [dir=rtl] + figcaption { text-align: right; }
+.parallel [dir=ltr] + figcaption { text-align: left; }
+
+.notes { background: var(--ink); }
+.notes > .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap: var(--space-xl) clamp(2rem, 6vw, 6rem); padding-block: var(--section); }
+.notes h2 { font-size: clamp(3rem, 6.5vw, 7rem); color: var(--orange); }
+.glance { align-self: start; position: sticky; top: calc(var(--bar) + var(--space-xl)); }
+.glance dl { margin-top: var(--space-xl); max-width: 30rem; }
+.glance dl > div { display: flex; justify-content: space-between; gap: var(--space-md); padding-block: .6rem; }
+.glance dt { white-space: nowrap; color: color-mix(in oklab, var(--light) 72%, var(--ink)); }
+.glance dd { font-weight: 700; text-align: end; }
+.answer + .answer { margin-top: var(--space-2xl); }
 .answer { scroll-margin-top: var(--space-xl); }
-.answer + .answer {
-  border-top: 1px solid var(--color-rule);
-  padding-top: var(--space-xl);
-  margin-top: var(--space-xl);
-}
-.answer h3 {
-  font: 490 clamp(1.65rem, 2.3vw, 2.4rem)/1.2 var(--font-display);
-  margin-bottom: var(--space-sm);
-}
-[dir=rtl] .answer h3 { line-height: 1.5; }
-[dir=rtl] :is(.synopsis,.answer p) { line-height: 2; }
-.missing { min-height:100svh; display:grid; place-content:center; justify-items:center; gap:var(--space-md); }
-@media (max-width: 54rem) {
-  .feature, .notes, .passage.parallel .container {
-    grid-template-columns: minmax(0, 1fr);
-    max-width: 42rem;
-    gap: var(--space-xl);
-  }
-  .feature { padding-block: var(--space-lg) 52vw; }
-  .hills { height: 82vw; object-fit: cover; object-position: 42% bottom; }
-  .passage.parallel .container { row-gap: var(--space-2xl); }
+.answer h3 { font-size: clamp(1.75rem, 2.8vw, 2.9rem); color: var(--lamp); margin-bottom: var(--space-sm); }
+.answer p { font-size: clamp(1.25rem, 1.5vw, 1.5rem); max-width: 34em; }
+
+.missing { position: relative; min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: var(--space-md); text-align: center; padding: 30svh var(--gutter) var(--space-xl); background: var(--blue); overflow: clip; }
+.missing h1 { font-size: clamp(7rem, 24vw, 18rem); line-height: .8; margin-bottom: var(--space-lg); }
+.missing .strings { position: absolute; top: 0; left: 50%; width: 12rem; height: 26svh; margin-left: -6rem; overflow: visible; }
+
+@media (max-width: 60rem) {
+  .billing h1 { font-size: 21vw; column-gap: .18em; }
+  .program { grid-template-columns: minmax(0, 1fr); max-width: 40rem; justify-items: center; text-align: center; gap: var(--space-lg); padding-bottom: 30vw; }
+  .cover { order: -1; width: min(62vw, 18rem); }
+  .names, [dir=rtl] .names { text-align: center; }
+  .parallel > .wrap, .notes > .wrap { grid-template-columns: minmax(0, 1fr); }
+  .parallel figure + figure { margin-top: var(--space-2xl); }
   .glance { position: static; }
   .glance dl { max-width: none; }
-  .book-art { width: clamp(14rem, 65vw, 19rem); justify-self: center; }
-  .book-copy h1 { font-size: clamp(2.6rem,11vw,4rem); }
-  .notes h2 { font-size:clamp(2.5rem, 10vw, 3.3rem); }
 }

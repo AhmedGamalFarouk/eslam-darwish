@@ -1,7 +1,7 @@
 ---
-import display from '@fontsource-variable/newsreader/files/newsreader-latin-standard-normal.woff2?url';
-import arabicDisplay from '@fontsource/amiri/files/amiri-arabic-400-normal.woff2?url';
-import { book } from '../catalog';
+import display from '@fontsource/rakkas/files/rakkas-latin-400-normal.woff2?url';
+import arabicDisplay from '@fontsource/rakkas/files/rakkas-arabic-400-normal.woff2?url';
+import { book, type Language } from '../catalog';
 import Search from './Search.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
@@ -9,15 +9,12 @@ import Picture from './Picture.astro';
 import Reading from './Reading.astro';
 import Icon from './Icon.astro';
 import '../styles/site.css';
-import '../styles/book.css';
 
-interface Props { lang: 'ar' | 'en' }
+interface Props { lang: Language }
 const { lang } = Astro.props;
 const ar = lang === 'ar';
 const t = (en: string, arabic: string) => ar ? arabic : en;
-const base = import.meta.env.BASE_URL;
-const images = base + 'images/';
-const title = book.title;
+const images = import.meta.env.BASE_URL + 'images/';
 ---
 <!DOCTYPE html>
 <html lang={lang} dir={ar ? 'rtl' : 'ltr'}>
@@ -31,50 +28,53 @@ const title = book.title;
     <a class="skip" href="#main">{t('Skip to content','تخطّ إلى المحتوى')}</a>
     <Header {lang} />
     <main id="main">
-      <section id="home" class="hero" aria-labelledby="author">
-        <Picture name="valley" narrow="valley-narrow" class="landscape" fetchpriority="high" alt="" width="1774" height="887" />
-        <div class="container scene">
-          <div class="intro">
-            <h1 id="author">{t('Eslam','إسلام')}{' '}<br/>{t('Anwar','أنور')}<span class="period" aria-hidden="true">.</span></h1>
-            <p>{t('Egyptian author exploring why ignorance can feel more comfortable than truth.', 'كاتب مصري أستكشف الخيط الرفيع بين المعرفة وراحة الجهل.')}</p>
-            <div class="actions">
-              <a class="cta" href="#book"><Icon name="book"/>{t('Discover the book','اكتشف الكتاب')}</a>
-              <a class="more" href="#excerpt">{t('Read an excerpt','اقرأ مقتطفًا')}<Icon name="arrow"/></a>
-            </div>
+      <section id="home" class="stage" aria-labelledby="author">
+        <img class="hills" src={images + 'hills.avif'} alt="" width="1774" height="457" />
+        <div class="wrap scene">
+          <h1 id="author"><span>{t('Eslam','إسلام')}</span>{' '}<span>{t('Anwar','أنور')}</span></h1>
+          <p class="intro">{t('Egyptian author exploring why ignorance can feel more comfortable than truth.', 'كاتب مصري أستكشف الخيط الرفيع بين المعرفة وراحة الجهل.')}</p>
+          <div class="actions">
+            <a class="cta" href="#book"><Icon name="book"/>{t('Discover the book','اكتشف الكتاب')}</a>
+            <a class="more" href="#excerpt">{t('Read an excerpt','اقرأ مقتطفًا')}</a>
+            <button class="more flip" hidden data-front={t('Flip the book','اقلب الكتاب')} data-back={t('Show the front','الغلاف الأمامي')}><Icon name="flip" class="still"/><span></span></button>
           </div>
-          <div class="stage">
-            <div style={`--print: url("${images}valley.avif")`} class="orb" aria-hidden="true"></div>
+        </div>
+        <div class="rig">
+          <div class="hang">
+            <svg class="strings mirror" viewBox="0 0 1000 1450" aria-hidden="true">
+              <path d="M383 495 268 740M383 495 560 740M505 504 305 740M505 504 718 740M611 461 440 740M611 461 736 740"/>
+            </svg>
             <div class="volume">
               <div class="binding" dir="ltr">
                 <div class="face front">
-                  <Picture name="front" width="514" height="737" alt={t('Front cover of ','غلاف كتاب ')+title} fetchpriority="high"/>
+                  <Picture name="front" width="514" height="737" alt={t('Front cover of ','غلاف كتاب ')+book.title} fetchpriority="high"/>
                 </div>
                 <div class="face back">
-                  <Picture name="back" width="514" height="737" fetchpriority="low" alt={t('Back cover of ','الغلاف الخلفي لكتاب ')+title} />
+                  <Picture name="back" width="514" height="737" fetchpriority="low" alt={t('Back cover of ','الغلاف الخلفي لكتاب ')+book.title} />
                 </div>
                 <img class="spine" width="42" height="737" src={images+'spine.webp'} alt=""/>
-                <div class="paper edge"></div><div class="paper top"></div><div class="paper bottom"></div>
+                <div class="edge"></div>
               </div>
             </div>
-            <button class="flip" hidden data-front={t('Flip book','اقلب الكتاب')} data-back={t('Show front','الغلاف الأمامي')}><Icon name="flip"/><span></span></button>
           </div>
+          <div class="mirror"><img class="hand" src={images + 'hand.svg'} alt="" width="2610" height="1240" fetchpriority="high" /></div>
         </div>
-        <a class="scroll" href="#book" aria-label={t('Scroll to the book','انتقل إلى الكتاب')}><Icon name="down"/></a>
       </section>
-      <Reading {lang} {images} {title} />
+      <Reading {lang} />
     </main>
     <Footer {lang} />
     <script>
-      const stage = document.querySelector<HTMLElement>('.stage')!;
-      const flip = stage.querySelector('button')!;
+      import '../swing';
+      const volume = document.querySelector<HTMLElement>('.volume')!;
+      const flip = document.querySelector<HTMLButtonElement>('.flip')!;
       const label = flip.querySelector('span')!;
       flip.hidden = false;
       label.textContent = flip.dataset.front!;
       flip.addEventListener('click', () => {
-        const turned = stage.classList.toggle('turned');
+        const turned = volume.classList.toggle('turned');
         label.textContent = (turned ? flip.dataset.back : flip.dataset.front)!;
       });
-      stage.querySelector('.volume')!.addEventListener('click', () => flip.click());
+      volume.addEventListener('click', () => flip.click());
     </script>
   </body>
 </html>

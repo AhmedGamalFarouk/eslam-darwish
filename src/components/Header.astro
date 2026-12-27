@@ -1,5 +1,5 @@
 ---
-import { paths, type Language, type Page } from '../catalog';
+import { author, paths, type Language, type Page } from '../catalog';
 import Icon from './Icon.astro';
 interface Props { lang: Language; kind?: Page }
 const { lang, kind = 'author' } = Astro.props;
@@ -17,8 +17,8 @@ const nav = [
 ];
 ---
 <header class="bar">
-  <div class="container">
-    <a href={home || '#home'} class="signature" dir="ltr" lang="en">Eslam Anwar</a>
+  <div class="wrap">
+    <a href={home || '#home'} class="brand">{author[lang]}</a>
     <nav id="navigation" aria-label={t('Main','الرئيسية')}>
       {nav.map(([href,label],i) => <a href={href} aria-current={i !== (isBook ? 1 : 0) ? undefined : isBook ? 'page' : 'location'}>{label}</a>)}
     </nav>
@@ -65,7 +65,6 @@ const nav = [
   const sections = [...document.querySelectorAll<HTMLElement>('section[id], footer[id]')];
   const onScroll = () => {
     const scrolled = scrollY > 24;
-    header.classList.toggle('scrolled', scrolled);
     // The footer can be too short to reach the reading line, so the end of the page counts as well.
     const atEnd = scrolled && innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
     const current = atEnd ? sections.at(-1)! : sections.findLast(section => section.getBoundingClientRect().top <= innerHeight * .4) ?? sections[0];
@@ -75,7 +74,6 @@ const nav = [
       else link.removeAttribute('aria-current');
     }
   };
-  header.classList.add('live');
   onScroll();
   addEventListener('scroll', onScroll, { passive: true });
 </script>

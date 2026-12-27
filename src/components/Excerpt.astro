@@ -25,7 +25,7 @@ const credit = {
 const order: Language[] = ar ? ['ar','en'] : ['en','ar'];
 ---
 <section class:list={['passage', { parallel }]} id="excerpt" data-nav="book" aria-labelledby="excerpt-title">
-  <div class="container">
+  <div class="wrap">
     <h2 id="excerpt-title">{t('From the back cover','من الغلاف الخلفي')}</h2>
     {parallel ? order.map(code => (
       <figure>
@@ -39,10 +39,13 @@ const order: Language[] = ar ? ['ar','en'] : ['en','ar'];
             {passages[code].map(text => <p>{text}</p>)}
           </blockquote>
         ))}
+        <div class="source">
         <p class="credit" data-en={credit.en} data-ar={credit.ar}>{credit[lang]}</p>
-        <button class="switch" hidden aria-controls="excerpt-en excerpt-ar" data-en={t('Read in English','اقرأ بالإنجليزية')} data-ar={t('Read in Arabic','اقرأ بالعربية')}>
-          <Icon name="globe"/><span>{t('Read in Arabic','اقرأ بالإنجليزية')}</span>
+        <button class="more switch" hidden aria-controls="excerpt-en excerpt-ar" data-en={t('Read in English','اقرأ بالإنجليزية')} data-ar={t('Read in Arabic','اقرأ بالعربية')}>
+          <Icon name="globe" class="still"/><span>{t('Read in Arabic','اقرأ بالإنجليزية')}</span>
         </button>
+        <a class="more" href={import.meta.env.BASE_URL + 'images/back.webp'}>{t('See the full back cover','اعرض الغلاف الخلفي كاملًا')}<Icon name="arrow"/></a>
+        </div>
       </div>
     )}
   </div>

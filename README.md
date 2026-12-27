@@ -33,11 +33,11 @@ For local testing, you can set `SITE_URL` to the local preview URL. Local builds
 ## Content
 
 - `src/catalog.ts` contains author details, book information, routes and localized search copy.
-- `src/components/Author.astro` and `Reading.astro` contain the interactive jacket and author introduction. `src/pages/[...path].astro` builds the two book pages from the same catalog.
+- `src/components/Author.astro` and `Reading.astro` contain the marionette stage, the hanging figures and the author introduction. `src/swing.ts` moves everything that hangs. `src/pages/[...path].astro` builds the two book pages from the same catalog.
 - `src/components/Header.astro`, `Footer.astro` and `Excerpt.astro` are shared by both page types.
 - `src/components/Search.astro` connects both languages to the same author and Arabic book. All answers are reader-visible. They are based on the supplied cover and author information.
 - `src/pages/llms.txt.ts` summarizes the author and book for AI assistants, from the same catalog.
 - `public/_headers` sets Cloudflare Pages caching. Images are cached for one day under fixed names.
-- `public/images/` holds each picture as AVIF for browsers and WebP for older browsers and image search. When you replace one, export both. `valley-narrow.avif` is the phone crop of the landscape. The folder contains the supplied cover panels, generated desert panorama and four 1200 × 630 sharing cards. Fontsource provides local fonts.
+- `public/images/` holds the supplied cover panels as AVIF for browsers and WebP for older browsers and image search. When you replace one, export both. `hand.svg` and `man.svg` are traced from the front cover, `hills.avif` is a one-colour plate of the generated panorama in `artwork/valley.webp`, and the four sharing cards are 1200 × 630. Fontsource provides local fonts.
 
 The English title is a descriptive translation. Only selected back-cover passages have been translated. Add publisher details, an ISBN, available editions and purchase links only when confirmed by the author.
