@@ -1,10 +1,12 @@
 ---
 import display from '@fontsource-variable/newsreader/files/newsreader-latin-standard-normal.woff2?url';
 import arabicDisplay from '@fontsource/amiri/files/amiri-arabic-400-normal.woff2?url';
+import { author, book } from '../catalog';
 import Search from './Search.astro';
 import Reading from './Reading.astro';
 import Icon from './Icon.astro';
 import '../styles/site.css';
+import '../styles/book.css';
 
 interface Props { lang: 'ar' | 'en' }
 const { lang } = Astro.props;
@@ -12,9 +14,9 @@ const ar = lang === 'ar';
 const t = (en: string, arabic: string) => ar ? arabic : en;
 const base = import.meta.env.BASE_URL;
 const images = base + 'images/';
-const email = "eslamdarwish2027@gmail.com";
-const name = t('Eslam Anwar','إسلام أنور');
-const title = 'أنا ونعيم الجهل';
+const email = author.email;
+const name = author[lang];
+const title = book.title;
 const nav = [
   ['home', t('Home','الرئيسية')],
   ['book', t('The Book','الكتاب')],
@@ -28,7 +30,7 @@ const nav = [
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href={ar ? arabicDisplay : display}/>
-    <Search {lang} {email} {name} {title} />
+    <Search {lang} />
     <link rel="icon" href={base+'favicon.svg'} type="image/svg+xml"/>
   </head>
   <body>

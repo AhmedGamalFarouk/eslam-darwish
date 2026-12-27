@@ -1,14 +1,7 @@
 import { defineConfig } from 'astro/config';
-import { loadEnv } from 'vite';
+import { deployment } from './scripts/deployment.mjs';
 
-const { SITE_URL } = loadEnv(process.env.NODE_ENV || 'production', process.cwd(), 'SITE_URL');
-const site = SITE_URL ? new URL(SITE_URL) : undefined;
-if (site) {
-  if (!/^https?:$/.test(site.protocol) || site.search || site.hash || site.username || site.password) {
-    throw new Error('SITE_URL must be a public HTTP(S) address without credentials, query or fragment.');
-  }
-  if (!site.pathname.endsWith('/')) site.pathname += '/';
-}
+const { site, preview } = deployment(process.env.NODE_ENV);
 
 export default defineConfig({
   site: site?.origin,
@@ -17,7 +10,8 @@ export default defineConfig({
   devToolbar: { enabled: false },
   output: 'static',
   build: { inlineStylesheets: 'auto' },
-  integrations: site ? [{
+  vite: { define: { 'import.meta.env.PUBLIC_PAGES_PREVIEW': JSON.stringify(preview ? '1' : '0') } },
+  integrations: site && !preview ? [{
     name: 'production-sitemap',
     hooks: {
       'astro:config:setup'({ injectRoute }) {

@@ -1,52 +1,69 @@
 ---
-interface Props { lang: 'ar' | 'en'; email: string; name: string; title: string }
-const { lang, name, email, title } = Astro.props;
+import { author, book, paths, metadata, type Language, type Page } from '../catalog';
+
+interface Props { lang: Language; kind?: Page }
+const { lang, kind = 'author' } = Astro.props;
 const ar = lang === 'ar';
+const isBook = kind === 'book';
+const preview = import.meta.env.PUBLIC_PAGES_PREVIEW === '1';
 const base = import.meta.env.BASE_URL;
-const url = (path='') => Astro.site ? new URL(base + path, Astro.site).href : base + path;
-const page = url(ar ? 'ar/' : '');
-const headline = ar ? name+' | كاتب مصري وصاحب كتاب «'+title+'»' : name+' | Egyptian Author of '+title;
-const description = ar
-  ? 'اكتشف «أنا ونعيم الجهل»، الكتاب الأول للكاتب المصري إسلام أنور. اقرأ مقتطفًا من الغلاف الخلفي، وتعرّف على فكرة الكتاب وتواصل مع الكاتب.'
-  : 'Discover Egyptian author Eslam Anwar and his debut Arabic book, أنا ونعيم الجهل. Explore the cover, read an excerpt in Arabic or English, and contact the author.';
-const image = url('images/share-'+lang+'.jpg');
-const alt = ar ? 'إسلام أنور وغلاف كتابه الأول أنا ونعيم الجهل' : 'Eslam Anwar and the cover of his debut Arabic book';
-const authorID = url('#author');
-const bookID = url('#book');
-const websiteID = url('#website');
+const url = (path = '') => Astro.site ? new URL(base + path, Astro.site).href : base + path;
+const pair = paths[kind];
+const page = url(pair[lang]);
+const { headline, description } = metadata(kind, lang);
+const image = url('images/' + (isBook ? 'book-' : 'share-') + lang + '.jpg');
+const alt = ar ? 'غلاف كتاب «أنا ونعيم الجهل» واسم الكاتب إسلام أنور' : 'The cover of Ana wa Na’im al-Jahl alongside the name of its author, Eslam Anwar';
+const authorRef = { '@id': url('#author') };
+const bookRef = { '@id': url(paths.book.ar + '#book') };
+const siteRef = { '@id': url('#website') };
+const coverRef = { '@id': url('images/front.webp#cover') };
+const person = ar
+  ? 'إسلام أنور كاتب مصري ومؤلف كتاب «أنا ونعيم الجهل».'
+  : 'Eslam Anwar is an Egyptian author whose first book is أنا ونعيم الجهل.';
 const graph = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type':'WebSite','@id':websiteID, name:'Eslam Anwar', alternateName:'إسلام أنور',
-      url:url(), inLanguage:['en','ar'], creator:{'@id':authorID}
+      '@type': 'WebSite', ...siteRef, name: author.en, alternateName: author.ar,
+      url: url(), inLanguage: ['en', 'ar'], creator: authorRef,
     },
     {
-      '@type':'WebPage','@id':page+'#page', url:page, name:headline, description, inLanguage:lang,
-      isPartOf:{'@id':websiteID}, mainEntity:{'@id':authorID}, about:[{'@id':bookID},{'@id':authorID}],
-      image
+      '@type': isBook ? 'WebPage' : 'ProfilePage', '@id': page + '#page',
+      url: page, name: headline, description, inLanguage: lang, isPartOf: siteRef,
+      mainEntity: isBook ? bookRef : authorRef, about: [bookRef, authorRef],
+      primaryImageOfPage: coverRef, image,
     },
     {
-      '@type':'Person','@id':authorID, name:'Eslam Anwar', alternateName:'إسلام أنور',
-      jobTitle:'Author', nationality:{'@type':'Country',name:'Egypt'}, url:url(), email
+      '@type': 'Person', ...authorRef, name: author.en, alternateName: author.ar,
+      description: person, jobTitle: ar ? 'كاتب' : 'Author',
+      nationality: { '@type': 'Country', name: ar ? 'مصر' : 'Egypt' },
+      url: url(), email: author.email,
     },
     {
-      '@type':'Book','@id':bookID, name:title, author:{'@id':authorID}, inLanguage:'ar',
-      url:url('ar/#book'), image:url('images/front.webp')
-    }
-  ]
+      '@type': 'Book', ...bookRef, name: book.title, alternateName: book.transliteration,
+      description: book.synopsis[lang], author: authorRef, inLanguage: 'ar',
+      url: url(paths.book.ar), image: coverRef,
+      mainEntityOfPage: [url(paths.book.ar), url(paths.book.en)],
+    },
+    {
+      '@type': 'ImageObject', ...coverRef, contentUrl: url('images/front.webp'),
+      url: url('images/front.webp'), width: 514, height: 737,
+      caption: ar ? 'غلاف كتاب أنا ونعيم الجهل لإسلام أنور' : 'Cover of Ana wa Na’im al-Jahl by Eslam Anwar',
+    },
+  ],
 };
 ---
 <title>{headline}</title>
 <meta name="description" content={description}/>
-<meta name="author" content={name}/>
-<meta name="robots" content="index,follow,max-image-preview:large"/>
+<meta name="author" content={author[lang]}/>
+<meta name="robots" content={preview ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1'}/>
 <link rel="canonical" href={page}/>
-<link rel="alternate" hreflang="en" href={url()}/>
-<link rel="alternate" hreflang="ar" href={url('ar/')}/>
-<link rel="alternate" hreflang="x-default" href={url()}/>
-<meta property="og:type" content="website"/>
-<meta property="og:site_name" content={name}/>
+<link rel="alternate" hreflang="en" href={url(pair.en)}/>
+<link rel="alternate" hreflang="ar" href={url(pair.ar)}/>
+<link rel="alternate" hreflang="x-default" href={url(pair.en)}/>
+<meta property="og:type" content={isBook ? 'book' : 'website'}/>
+{isBook && <meta property="book:author" content={url(paths.author[lang])}/>}
+<meta property="og:site_name" content={author[lang]}/>
 <meta property="og:locale" content={ar?'ar_EG':'en_US'}/>
 <meta property="og:locale:alternate" content={ar?'en_US':'ar_EG'}/>
 <meta property="og:url" content={page}/>

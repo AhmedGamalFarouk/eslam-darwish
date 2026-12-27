@@ -9,6 +9,7 @@
 /* Hallmark · waive 65 · palette pinned to the author-provided book cover in paper, black and vermilion · the scene continues the palette of Eslam Anwar's cover */
 @import './tokens.css';
 @import './base.css';
+
 @import '@fontsource-variable/newsreader/standard.css';
 @import '@fontsource-variable/dm-sans/wght.css';
 
@@ -150,7 +151,7 @@ h2 {font-size:clamp(3.65rem,6.7vw,7.25rem);line-height:1}
 .story p {font-size:clamp(1.06rem,1.35vw,1.3rem);line-height:1.72;max-width:45ch;margin-block-start:var(--space-md)}
 .story .translation {font:400 clamp(1.5rem,2.2vw,2.3rem)/1.2 var(--font-display);color:var(--color-accent);margin-block:var(--space-xs) var(--space-lg)}
 .story .more {width:max-content;font-weight:650;margin-block-start:var(--space-lg);color:var(--color-accent)}
-.story .more:hover svg {transform:translateY(2px)}
+.story .more[href="#excerpt"]:hover svg {transform:translateY(2px)}
 .passage {background:var(--color-ink);color:var(--color-paper);--color-focus:var(--color-paper)}
 .passage .container {grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:start}
 .passage h2 {font-size:clamp(3rem,5.6vw,5.75rem);max-width:10ch;line-height:1.06}

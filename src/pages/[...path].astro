@@ -1,0 +1,107 @@
+---
+import { author, book, paths, type Language } from '../catalog';
+import Icon from '../components/Icon.astro';
+import Search from '../components/Search.astro';
+import '../styles/site.css';
+import '../styles/book.css';
+
+export function getStaticPaths() {
+  return (['en', 'ar'] as const).map(lang => ({
+    params: { path: paths.book[lang].slice(0, -1) },
+    props: { lang },
+  }));
+}
+
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const ar = lang === 'ar';
+const t = (en: string, arabic: string) => ar ? arabic : en;
+const other = ar ? 'en' : 'ar';
+const base = import.meta.env.BASE_URL;
+const home = base + paths.author[lang];
+const questions = [
+  {
+    id: 'meaning',
+    question: t('What does Ana wa Na’im al-Jahl mean?', 'ما معنى «أنا ونعيم الجهل»؟'),
+    answer: t(
+      'The Arabic title can be translated as “Me and the Bliss of Ignorance.” The word نعيم suggests a state of ease or happiness. Pairing it with الجهل, “ignorance,” raises a question. What do we gain by looking away from our own contradictions?',
+      'يوحي «النعيم» بالراحة والرضا. وحين يقترن بالجهل، يفتح العنوان بابًا لسؤال شخصي. هل نجهل عيوبنا فعلًا، أم نجد في التغاضي عنها راحةً يصعب التخلّي عنها؟'
+    ),
+  },
+  {
+    id: 'narrator',
+    question: t('Who is the “I” in the book?', 'مَن المتحدّث بضمير «أنا»؟'),
+    answer: t(
+      'On the back cover, the speaker introduces himself as an ordinary, likable person. He might be your neighbor, your doctor or your lawyer. Then he suggests he lives inside your own head. By the time he asks how you see him, you may be thinking about yourself.',
+      'يقدّم الراوي نفسه على الغلاف الخلفي بوصفه إنسانًا عاديًا لطيفًا. قد يكون جارك أو طبيبك أو محاميك، ثم يخبرك أنه يعيش داخل عقلك. وحين يسألك في النهاية كيف تراه، قد تجد نفسك تفكّر في صورتك أنت.'
+    ),
+  },
+  {
+    id: 'cover',
+    question: t('What do the strings on the cover suggest?', 'بمَ توحي الخيوط على الغلاف؟'),
+    answer: t(
+      'A hand holds the strings attached to a man in a suit. His back is turned, so we can’t see his face. One way to read the image is to ask whose hand guides the choices he thinks are his own.',
+      'تمسك يد بخيوط متصلة برجل يرتدي بدلة ويدير ظهره لنا، فلا نرى ملامحه. يمكن أن نقرأ هذه الصورة كسؤال عن حرية الاختيار. مَن يحرّك الرجل حين يظن أنه يتخذ قراراته بنفسه؟'
+    ),
+  },
+  {
+    id: 'language',
+    question: t('Can I read the book in English?', 'ما لغة الكتاب؟ وهل يمكن قراءة مقتطف بالإنجليزية؟'),
+    answer: t(
+      'This site offers an English translation of selected passages from the back cover of Ana wa Na’im al-Jahl. You can switch between the translation and Eslam Anwar’s original Arabic text.',
+      'كتب إسلام أنور «أنا ونعيم الجهل» بالعربية. يتيح الموقع قراءة مقاطع مختارة من الغلاف الخلفي بالعربية مع ترجمة إنجليزية لهذه المقاطع.'
+    ),
+  },
+];
+---
+<!DOCTYPE html>
+<html lang={lang} dir={ar ? 'rtl' : 'ltr'}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Search {lang} kind="book" />
+    <link rel="icon" href={base + 'favicon.svg'} type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t('Skip to content', 'تخطّ إلى المحتوى')}</a>
+    <header class="container book-bar">
+      <a href={home} lang="en" dir="ltr" class="signature">Eslam Anwar</a>
+      <a class="language" href={base + paths.book[other]} lang={other} hreflang={other}>
+        <Icon name="globe"/>{t('العربية', 'English')}
+      </a>
+    </header>
+    <main id="main">
+      <article class="container feature" id="book">
+        <div class="book-art">
+          <img src={base + 'images/front.webp'} width="514" height="737" fetchpriority="high"
+            alt={t('Cover of Ana wa Na’im al-Jahl by Eslam Anwar', 'غلاف كتاب أنا ونعيم الجهل لإسلام أنور')} />
+        </div>
+        <div class="book-copy">
+          <h1 lang="ar" dir="rtl">{book.title}</h1>
+          <p class="romanization" dir="ltr" lang="en">{book.transliteration}</p>
+          <p class="byline">{t('By ', 'تأليف ')}<a href={home + '#about'}>{author[lang]}</a></p>
+          <p class="synopsis">{book.synopsis[lang]}</p>
+          <a class="cta" href={home + '#excerpt'}><Icon name="book"/>{t('Read an excerpt', 'اقرأ مقتطفًا')}</a>
+        </div>
+      </article>
+      <section class="notes" aria-labelledby="notes-title">
+        <div class="container note-layout">
+          <h2 id="notes-title">{t('Reading the cover', 'قراءة في الغلاف')}</h2>
+          <div>
+            {questions.map(({id,question,answer}) => (
+              <section class="answer" id={id}>
+                <h3>{question}</h3>
+                <p>{answer}</p>
+              </section>
+            ))}
+            <a class="more" href={home + '#excerpt'}>{t('Compare the text and translation', 'قارن بين النص والترجمة')}<Icon name="arrow"/></a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="container book-end">
+      <a href={home}>{t('About Eslam Anwar', 'عن إسلام أنور')}</a>
+      <a href={'mailto:' + author.email} dir="ltr">{author.email}</a>
+    </footer>
+  </body>
+</html>

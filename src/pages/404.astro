@@ -1,0 +1,24 @@
+---
+import '../styles/site.css';
+import '../styles/book.css';
+const base = import.meta.env.BASE_URL;
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,follow" />
+    <title>Page not found | Eslam Anwar</title>
+    <link rel="icon" href={base + 'favicon.svg'} type="image/svg+xml"/>
+  </head>
+  <body>
+    <main class="container missing">
+      <h1>404</h1>
+      <p>Page not found</p>
+      <p lang="ar" dir="rtl">الصفحة غير موجودة</p>
+      <a class="cta" href={base}>Eslam Anwar</a>
+      <a class="more" href={base+'ar/'} lang="ar" dir="rtl">إسلام أنور</a>
+    </main>
+  </body>
+</html>

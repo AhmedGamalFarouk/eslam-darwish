@@ -1,8 +1,24 @@
 # Eslam Anwar
 
-A bilingual Astro site for the Egyptian author of **أنا ونعيم الجهل**. The English page lives at `/`, the Arabic version at `/ar/`. Both pages are static HTML. JavaScript adds book rotation, language switching within the excerpt, a mobile menu and email copying.
+Static bilingual Astro website for the Egyptian author of **أنا ونعيم الجهل**. Each language has an author profile and a dedicated page for the book. The cover, synopsis, selected passages and answers are available in the HTML without JavaScript.
 
-## Local development
+| Content | English | Arabic |
+| --- | --- | --- |
+| Author | `/` | `/ar/` |
+| Book | `/books/ana-wa-naim-al-jahl/` | `/ar/books/ana-wa-naim-al-jahl/` |
+
+## Cloudflare Pages
+
+Connect the GitHub repository in Pages. Use **main** as the production branch and leave the root directory at the repository root. Choose **Astro** with **npm run build** as the build command and **dist** as the output folder. The project pins Node in `.node-version`. No server adapter or Functions are required.
+
+- **Default Pages address.** Leave `SITE_URL` empty. The build derives the stable project address from `CF_PAGES_URL`, stripping deployment hashes and branch aliases.
+- **Custom domain.** After connecting the domain, set `SITE_URL` to its full HTTPS address in Pages, then rebuild. Apply the same value to preview builds if their canonical links should reference the custom domain. Redirect secondary domains to the primary domain after verifying the live site.
+- **Preview branches.** Builds where `CF_PAGES_BRANCH` differs from `main` carry a noindex directive and omit the sitemap. Set `PRODUCTION_BRANCH` in both environments if you rename the production branch.
+- **After launch.** Check the live canonical URLs, `/robots.txt`, `/sitemap.xml` and an invalid path. Verify that production pages are indexable and that the custom 404 returns HTTP 404. Check crawler access at the Cloudflare edge. Submit the sitemap in Google Search Console and Bing Webmaster Tools.
+
+See [Pages build settings](https://developers.cloudflare.com/pages/configuration/build-configuration/), [preview deployments](https://developers.cloudflare.com/pages/configuration/preview-deployments/), and [AI Crawl Control](https://developers.cloudflare.com/ai-crawl-control/features/manage-ai-crawlers/).
+
+## Development
 
 Use Node 24 and npm.
 
@@ -11,23 +27,15 @@ npm ci
 npm run dev
 ```
 
-## Build and publish
+Run `npm test` for deployment URL tests. `npm run build` produces static files, then validates the four pages, local links and anchors, unique metadata, reciprocal language links, JSON-LD relationships, sharing cards, indexing directives, sitemap policy and 404 page. Run `npm run preview` to inspect the result.
 
-Set `SITE_URL` to the final public URL in your hosting environment, or copy `.env.example` to `.env` for a local build. Include the repository subpath if the site is hosted below a domain root. Then run the build and preview commands.
-
-```sh
-npm run build
-npm run preview
-```
-
-Deploy the contents of `dist/` to the address specified in `SITE_URL`. The build checks language alternates, canonical URLs, the author and book schema, social cards, contact details, and fragment links. It also checks the sitemap when a public address is set.
-
-Without `SITE_URL`, the build is for preview. It uses relative paths and skips the absolute XML sitemap. Rebuild with the real URL before publishing. Submit the resulting `sitemap.xml` in Search Console once the domain is verified.
+Outside Cloudflare, set `SITE_URL` in the environment or copy `.env.example` to `.env` for a production-style build. With no domain configured, local builds use relative URLs and omit the sitemap.
 
 ## Content
 
-- `src/components/Author.astro` holds the name, book title, email, and introductory text.
-- `src/components/Reading.astro` contains the book description, excerpts, author introduction and contact section. Add a verified publisher link to the book description when available.
-- `src/components/Search.astro` renders the metadata and linked JSON-LD for the author and book.
-- `public/images/` holds the front, back and spine panels from the supplied jacket, the generated valley illustration, and two 1200 × 630 social cards. The English rendering of the Arabic title and selected passages is descriptive. No English edition is advertised.
-- Fontsource packages provide local fonts. The source artwork and book text remain with their respective rights holders.
+- `src/catalog.ts` contains author details, book information, routes and localized search copy.
+- `src/components/Author.astro` and `Reading.astro` contain the interactive jacket, author introduction and excerpts. `src/pages/[...path].astro` builds the two book pages from the same catalog.
+- `src/components/Search.astro` connects both languages to the same author and Arabic book. All answers are reader-visible. They are based on the supplied cover and author information.
+- `public/images/` contains the supplied cover panels, generated desert panorama and four 1200 × 630 sharing cards. Fontsource provides local fonts.
+
+The English title is a descriptive translation. Only selected back-cover passages have been translated. Add publisher details, an ISBN, available editions and purchase links only when confirmed by the author.
