@@ -1,0 +1,319 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-27T18:28:12.534379+00:00",
+  "title": "Design System: Eslam Anwar",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "displayName": "Vermilion",
+        "role": "primary",
+        "tonalRamp": [
+          "oklch(15% 0.0476 37)",
+          "oklch(26% 0.085 37)",
+          "oklch(38% 0.1309 37)",
+          "oklch(49% 0.1666 37)",
+          "oklch(61% 0.17 37)",
+          "oklch(72% 0.1428 37)",
+          "oklch(84% 0.0816 37)",
+          "oklch(95% 0.0272 37)"
+        ]
+      },
+      "accent-ink": {
+        "displayName": "Lettering",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0028 77)",
+          "oklch(26% 0.005 77)",
+          "oklch(38% 0.0077 77)",
+          "oklch(49% 0.0098 77)",
+          "oklch(61% 0.01 77)",
+          "oklch(72% 0.0084 77)",
+          "oklch(84% 0.0048 77)",
+          "oklch(95% 0.0016 77)"
+        ]
+      },
+      "sun": {
+        "displayName": "Sun orange",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0518 41)",
+          "oklch(26% 0.0925 41)",
+          "oklch(38% 0.1424 41)",
+          "oklch(49% 0.1813 41)",
+          "oklch(61% 0.185 41)",
+          "oklch(72% 0.1554 41)",
+          "oklch(84% 0.0888 41)",
+          "oklch(95% 0.0296 41)"
+        ]
+      },
+      "ink": {
+        "displayName": "Ink",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.005 52)",
+          "oklch(26% 0.009 52)",
+          "oklch(38% 0.0139 52)",
+          "oklch(49% 0.0176 52)",
+          "oklch(61% 0.018 52)",
+          "oklch(72% 0.0151 52)",
+          "oklch(84% 0.0086 52)",
+          "oklch(95% 0.0029 52)"
+        ]
+      },
+      "ink-2": {
+        "displayName": "Soft ink",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.007 53)",
+          "oklch(26% 0.0125 53)",
+          "oklch(38% 0.0193 53)",
+          "oklch(49% 0.0245 53)",
+          "oklch(61% 0.025 53)",
+          "oklch(72% 0.021 53)",
+          "oklch(84% 0.012 53)",
+          "oklch(95% 0.004 53)"
+        ]
+      },
+      "muted": {
+        "displayName": "Muted ink",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.007 55)",
+          "oklch(26% 0.0125 55)",
+          "oklch(38% 0.0193 55)",
+          "oklch(49% 0.0245 55)",
+          "oklch(61% 0.025 55)",
+          "oklch(72% 0.021 55)",
+          "oklch(84% 0.012 55)",
+          "oklch(95% 0.004 55)"
+        ]
+      },
+      "paper": {
+        "displayName": "Paper",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0067 82)",
+          "oklch(26% 0.012 82)",
+          "oklch(38% 0.0185 82)",
+          "oklch(49% 0.0235 82)",
+          "oklch(61% 0.024 82)",
+          "oklch(72% 0.0202 82)",
+          "oklch(84% 0.0115 82)",
+          "oklch(95% 0.0038 82)"
+        ]
+      },
+      "page": {
+        "displayName": "Page edge",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.014 78)",
+          "oklch(26% 0.025 78)",
+          "oklch(38% 0.0385 78)",
+          "oklch(49% 0.049 78)",
+          "oklch(61% 0.05 78)",
+          "oklch(72% 0.042 78)",
+          "oklch(84% 0.024 78)",
+          "oklch(95% 0.008 78)"
+        ]
+      },
+      "rule": {
+        "displayName": "Rule",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0112 52)",
+          "oklch(26% 0.02 52)",
+          "oklch(38% 0.0308 52)",
+          "oklch(49% 0.0392 52)",
+          "oklch(61% 0.04 52)",
+          "oklch(72% 0.0336 52)",
+          "oklch(84% 0.0192 52)",
+          "oklch(95% 0.0064 52)"
+        ]
+      },
+      "focus": {
+        "displayName": "Focus",
+        "role": "primary",
+        "tonalRamp": [
+          "oklch(15% 0.0448 37)",
+          "oklch(26% 0.08 37)",
+          "oklch(38% 0.1232 37)",
+          "oklch(49% 0.1568 37)",
+          "oklch(61% 0.16 37)",
+          "oklch(72% 0.1344 37)",
+          "oklch(84% 0.0768 37)",
+          "oklch(95% 0.0256 37)"
+        ]
+      },
+      "shadow": {
+        "displayName": "Cast shadow",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0129 45)",
+          "oklch(26% 0.023 45)",
+          "oklch(38% 0.0354 45)",
+          "oklch(49% 0.0451 45)",
+          "oklch(61% 0.046 45)",
+          "oklch(72% 0.0386 45)",
+          "oklch(84% 0.0221 45)",
+          "oklch(95% 0.0074 45)"
+        ]
+      },
+      "shade": {
+        "displayName": "Shade",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.014 45)",
+          "oklch(26% 0.025 45)",
+          "oklch(38% 0.0385 45)",
+          "oklch(49% 0.049 45)",
+          "oklch(61% 0.05 45)",
+          "oklch(72% 0.042 45)",
+          "oklch(84% 0.024 45)",
+          "oklch(95% 0.008 45)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "English author name"
+      },
+      "display-ar": {
+        "displayName": "Display arabic",
+        "purpose": "Arabic author name in Amiri"
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles"
+      },
+      "excerpt": {
+        "displayName": "Excerpt",
+        "purpose": "Back-cover passages in Newsreader or Amiri"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Navigation and prose, with Noto Sans Arabic for Arabic glyphs"
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Flip control"
+      },
+      "signature": {
+        "displayName": "Signature",
+        "purpose": "Handwritten name"
+      }
+    },
+    "shadows": [
+      {
+        "name": "Cover seam",
+        "value": "0 0 2px var(--color-shadow)",
+        "purpose": "Defines the book face."
+      },
+      {
+        "name": "Mobile menu",
+        "value": "0 16px 20px var(--color-shade)",
+        "purpose": "Separates the open menu from the page."
+      }
+    ],
+    "motion": [
+      {
+        "name": "Book turn",
+        "value": ".85s cubic-bezier(.4,0,.18,1)",
+        "purpose": "Rotate the binding between the two covers."
+      },
+      {
+        "name": "Link feedback",
+        "value": "220ms",
+        "purpose": "Transition the underline or filled background."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "Compact columns",
+        "value": "65rem"
+      },
+      {
+        "name": "Single column",
+        "value": "54rem"
+      },
+      {
+        "name": "Narrow actions",
+        "value": "23rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Discover the book",
+      "kind": "button",
+      "refersTo": "discover",
+      "description": "The main link to the book section.",
+      "html": "<div class=\"ds-discover-sample\"><button type=\"button\" class=\"ds-discover\"><svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 6c-3-2-6-2-10-2v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v15\"/></svg>Discover the book</button></div>",
+      "css": ".ds-discover-sample{padding:16px;background:var(--color-paper,oklch(97% .024 82))}.ds-discover{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;cursor:pointer;font:400 1rem/1.55 var(--font-body,'DM Sans Variable','Noto Sans Arabic',sans-serif);border:0;background:none;padding:0;text-decoration:none;color:var(--color-ink,oklch(22% .018 52));border-radius:var(--radius-pill,999px);min-height:54px;gap:12px;font-weight:600;padding-inline:1.65rem;background:var(--color-accent,oklch(51% .17 37));color:var(--color-accent-ink,oklch(99% .01 77));transition:background-color var(--dur-short,220ms)}.ds-discover:hover{background:var(--color-ink,oklch(22% .018 52))}.ds-discover:focus-visible{outline:2px solid var(--color-focus,oklch(42% .16 37));outline-offset:2px}.ds-discover:active{transform:scale(.98)}@media(prefers-reduced-motion:reduce){.ds-discover{transition:none}}"
+    },
+    {
+      "name": "Flip book",
+      "kind": "button",
+      "refersTo": "flip",
+      "description": "The control beneath the physical book.",
+      "html": "<div class=\"ds-flip-sample\"><button type=\"button\" class=\"ds-flip\"><svg aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 6c-2 1-3 2-3 4s3 4 9 4h9m-4-4 4 4-4 4M10 3h4M8 20h8M19 6q3 1 3 4\"/></svg>Flip book</button></div>",
+      "css": ".ds-flip-sample{padding:16px;background:var(--color-paper,oklch(97% .024 82))}.ds-flip{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;cursor:pointer;font:400 1rem/1.55 var(--font-body,'DM Sans Variable','Noto Sans Arabic',sans-serif);border:0;background:none;padding:0;text-decoration:none;color:var(--color-ink,oklch(22% .018 52));border-radius:var(--radius-pill,999px);background:var(--color-paper,oklch(97% .024 82));padding-inline:16px;font-size:.9375rem;font-weight:600}.ds-flip:hover{color:var(--color-accent,oklch(51% .17 37))}.ds-flip:focus-visible{outline:2px solid var(--color-focus,oklch(42% .16 37));outline-offset:2px}.ds-flip:active{transform:scale(.98)}@media(prefers-reduced-motion:reduce){.ds-flip{transition:none}}"
+    },
+    {
+      "name": "Page language",
+      "kind": "button",
+      "refersTo": "language",
+      "description": "Choose the other page language without losing the current section.",
+      "html": "<div class=\"ds-language-sample\"><button type=\"button\" class=\"ds-language\"><svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0ZM2 12h20M12 2c6 6 6 14 0 20-6-6-6-14 0-20Z\"/></svg><span lang=\"ar\" dir=\"rtl\">العربية</span></button></div>",
+      "css": ".ds-language-sample{padding:16px;background:var(--color-paper,oklch(97% .024 82))}.ds-language{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;cursor:pointer;font:400 1rem/1.55 var(--font-body,'DM Sans Variable','Noto Sans Arabic',sans-serif);border:0;background:none;padding:0;text-decoration:none;color:var(--color-ink,oklch(22% .018 52));border-radius:var(--radius-pill,999px);border:1px solid var(--color-rule,oklch(35% .04 52 / 32%));font-weight:550;padding-inline:1.2rem}.ds-language:hover{color:var(--color-accent,oklch(51% .17 37));border-color:currentColor}.ds-language:focus-visible{outline:2px solid var(--color-focus,oklch(42% .16 37));outline-offset:2px}.ds-language:active{transform:scale(.98)}@media(prefers-reduced-motion:reduce){.ds-language{transition:none}}"
+    },
+    {
+      "name": "Desktop navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Section links across the top of the landscape.",
+      "html": "<div class=\"ds-navigation-sample\"><nav class=\"ds-navigation\"><a href=\"#home\">Home</a><a href=\"#book\">The Book</a><a href=\"#about\">About Me</a><a href=\"#contact\">Contact</a></nav></div>",
+      "css": ".ds-navigation-sample{padding:16px;background:var(--color-paper,oklch(97% .024 82))}.ds-navigation{display:flex;flex-wrap:wrap;gap:1.75rem}.ds-navigation a:first-child{color:var(--color-accent,oklch(51% .17 37));text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.5em}.ds-navigation a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;cursor:pointer;font:400 1rem/1.55 var(--font-body,'DM Sans Variable','Noto Sans Arabic',sans-serif);border:0;background:none;padding:0;text-decoration:none;color:var(--color-ink,oklch(22% .018 52));font-weight:550}.ds-navigation a:hover{color:var(--color-accent,oklch(51% .17 37));text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.5em}.ds-navigation a:focus-visible{outline:2px solid var(--color-focus,oklch(42% .16 37));outline-offset:2px}@media(prefers-reduced-motion:reduce){.ds-navigation a{transition:none}}"
+    },
+    {
+      "name": "Passage language",
+      "kind": "button",
+      "refersTo": "excerpt-switch",
+      "description": "Change the excerpt and its credit in place.",
+      "html": "<div class=\"ds-excerpt-switch-sample\"><button type=\"button\" class=\"ds-excerpt-switch\"><svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0ZM2 12h20M12 2c6 6 6 14 0 20-6-6-6-14 0-20Z\"/></svg>Read in Arabic</button></div>",
+      "css": ".ds-excerpt-switch-sample{padding:16px;background:var(--color-ink,oklch(22% .018 52))}.ds-excerpt-switch{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;cursor:pointer;font:400 1rem/1.55 var(--font-body,'DM Sans Variable','Noto Sans Arabic',sans-serif);border:0;background:none;padding:0;text-decoration:none;color:var(--color-paper,oklch(97% .024 82));text-decoration:underline;text-underline-offset:.35em}.ds-excerpt-switch:hover{color:var(--color-sun,oklch(69% .185 41))}.ds-excerpt-switch:focus-visible{outline:2px solid var(--color-paper,oklch(97% .024 82));outline-offset:2px}.ds-excerpt-switch:active{transform:scale(.98)}@media(prefers-reduced-motion:reduce){.ds-excerpt-switch{transition:none}}"
+    },
+    {
+      "name": "Scroll to the book",
+      "kind": "button",
+      "refersTo": "scroll",
+      "description": "Scroll from the landscape to the book section.",
+      "html": "<div class=\"ds-scroll-sample\"><button aria-label=\"Scroll to the book\" type=\"button\" class=\"ds-scroll\"><svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3v18m-7-7 7 7 7-7\"/></svg></button></div>",
+      "css": ".ds-scroll-sample{padding:16px;background:var(--color-paper,oklch(97% .024 82))}.ds-scroll{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;cursor:pointer;font:400 1rem/1.55 var(--font-body,'DM Sans Variable','Noto Sans Arabic',sans-serif);border:0;background:none;padding:0;text-decoration:none;color:var(--color-ink,oklch(22% .018 52));border:1px solid var(--color-rule,oklch(35% .04 52 / 32%));border-radius:50%;width:46px;height:46px;background:var(--color-paper,oklch(97% .024 82))}.ds-scroll:hover{color:var(--color-accent,oklch(51% .17 37));border-color:currentColor}.ds-scroll:focus-visible{outline:2px solid var(--color-focus,oklch(42% .16 37));outline-offset:2px}.ds-scroll:active{transform:scale(.98)}@media(prefers-reduced-motion:reduce){.ds-scroll{transition:none}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The landscape inside the jacket",
+    "overview": "The hills on the Arabic cover continue across the page. A book hovers above them, with a grainy orange sun behind its spine. The open sky gives the author's name room to stand beside the book.\n\nThe landscape gives way to bare paper as the reader reaches the text. A dark spread sets the back-cover passage apart. The handwritten name returns beneath the author's introduction, just above the invitation to write.",
+    "keyCharacteristics": [
+      "A physical Arabic edition with a right-hand spine",
+      "Warm paper, dark ink and two intensities of orange",
+      "Generous space around type in both scripts"
+    ],
+    "rules": [
+      {
+        "name": "The Arabic Spacing Rule",
+        "body": "Leave Arabic tracking at its natural width and increase the excerpt's line height to 1.75 so marks and descenders have room.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do mirror the landscape and reading order for Arabic.",
+      "Do keep a visible focus outline against both ink and paper."
+    ],
+    "donts": [
+      "Don't mirror the printed jacket, spine or signature.",
+      "Don't separate the translation credit from the selected passage."
+    ]
+  }
+}
